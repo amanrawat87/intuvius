@@ -807,7 +807,62 @@
       els.forEach(function (el) { el.dataset.motionDone = '1'; });
     }
 
-    // 4. Helper for In-View Staggered Reveals
+    // Helper: Deactivate conflicting AOS attributes so Motion One has 100% smooth control
+    function deactivateAos(el) {
+      if (!el) return;
+      if (el.hasAttribute('data-aos')) {
+        el.removeAttribute('data-aos');
+        el.removeAttribute('data-aos-delay');
+        el.removeAttribute('data-aos-duration');
+        el.classList.remove('aos-init', 'aos-animate');
+      }
+      var children = el.querySelectorAll('[data-aos]');
+      for (var i = 0; i < children.length; i++) {
+        children[i].removeAttribute('data-aos');
+        children[i].removeAttribute('data-aos-delay');
+        children[i].removeAttribute('data-aos-duration');
+        children[i].classList.remove('aos-init', 'aos-animate');
+      }
+    }
+
+    // Dynamic numeric counter roll-up for metric benchmark cards with celebratory pulse
+    function animateCounters(container) {
+      if (!container) return;
+      var statEls = toArray(container.querySelectorAll('.hyper-stat-number'));
+      statEls.forEach(function (el) {
+        if (el.dataset.counterDone === '1') return;
+        el.dataset.counterDone = '1';
+        var text = el.textContent.trim();
+        var match = text.match(/^([\d.]+)(.*)$/);
+        if (!match) return;
+        var targetNum = parseFloat(match[1]);
+        var suffix = match[2] || '';
+        var hasDecimal = match[1].indexOf('.') !== -1;
+        var decimals = hasDecimal ? (match[1].split('.')[1].length || 1) : 0;
+
+        var duration = 1200;
+        var startTs = null;
+
+        function tick(now) {
+          if (!startTs) startTs = now;
+          var progress = Math.min(1, (now - startTs) / duration);
+          // High-precision easeOutExpo
+          var eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          var current = targetNum * eased;
+          el.textContent = current.toFixed(decimals) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = text;
+            // Celebratory spring scale pulse on reaching target value
+            animate(el, { scale: [1, 1.15, 1] }, { duration: 0.42, ease: EASE_OUT });
+          }
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // 4. Robust Helper for In-View Staggered 3D Perspective Reveals
     function observeStagger(containerSelector, itemSelector, options) {
       var opts = options || {};
       var containers = toArray(containerSelector);
@@ -820,13 +875,19 @@
         if (!items.length) return;
 
         container.dataset.motionObserved = '1';
-        var startY = typeof opts.y === 'number' ? opts.y : 26;
+        deactivateAos(container);
+
+        var startY = typeof opts.y === 'number' ? opts.y : 32;
         var startX = typeof opts.x === 'number' ? opts.x : 0;
         var startScale = typeof opts.scale === 'number' ? opts.scale : 1;
+        var startRotateX = typeof opts.rotateX === 'number' ? opts.rotateX : 0;
 
         items.forEach(function (el) {
+          deactivateAos(el);
           el.style.opacity = '0';
-          el.style.transform = 'translate(' + startX + 'px, ' + startY + 'px)' + (startScale !== 1 ? ' scale(' + startScale + ')' : '');
+          el.style.transform = 'translate(' + startX + 'px, ' + startY + 'px)' +
+            (startScale !== 1 ? ' scale(' + startScale + ')' : '') +
+            (startRotateX !== 0 ? ' perspective(900px) rotateX(' + startRotateX + 'deg)' : '');
         });
 
         var stop = inView(
@@ -837,67 +898,207 @@
             if (startY !== 0) keyframes.y = [startY, 0];
             if (startX !== 0) keyframes.x = [startX, 0];
             if (startScale !== 1) keyframes.scale = [startScale, 1];
+            if (startRotateX !== 0) keyframes.rotateX = [startRotateX, 0];
 
             var controls = animate(
               items,
               keyframes,
               {
-                duration: opts.duration || 0.62,
-                delay: stagger(opts.staggerDelay || 0.085),
+                duration: opts.duration || 0.68,
+                delay: stagger(opts.staggerDelay || 0.09),
                 ease: EASE_OUT
               }
             );
+
+            if (typeof opts.onEnter === 'function') {
+              try {
+                opts.onEnter(container);
+              } catch (e) {
+                console.warn('[Motion] onEnter callback error:', e);
+              }
+            }
+
             Promise.resolve(controls && controls.finished).then(function () {
-              // Clear inline transform so CSS hover transitions continue cleanly
+              // Clear inline transform and opacity so native CSS hover transitions work cleanly
               items.forEach(function (el) {
                 el.style.transform = '';
+                el.style.opacity = '';
               });
             });
             stop();
           },
-          { amount: opts.amount || 0.12 }
+          { amount: opts.amount || 0.16 }
         );
       });
     }
 
-    // 5. Scroll Reveal Orchestration across Sections & Pages
+    // 5. Scroll Reveal Orchestration across ALL Sections on Index & Inner Pages
     function setupScrollReveals() {
-      // Clients / Trust strip
+      // 1. Clients / Trust Marquee & Orbital Strip
+      observeStagger('.clients-section.clients-orbital-strip', '.clients-marquee-viewport', { y: 24, duration: 0.7 });
       observeStagger('.clients-section .outer-box', '.client-title, .clients-swiper', { y: 20, staggerDelay: 0.1 });
 
-      // About right visual + badge (left column on index already handled by initAboutTextReveal via .about-reveal-wrap)
-      observeStagger('.about-image-wrapper', '.image-inner, .experience-badge', { y: 26, scale: 0.97, staggerDelay: 0.14, duration: 0.72 });
+      // 2. About Us Section (#about)
+      // Left Image & Badge
+      observeStagger('.about-image-wrapper', '.image-inner, .experience-badge', { y: 36, scale: 0.94, staggerDelay: 0.14, duration: 0.78 });
+      // Inner pages fallback (where .about-reveal-wrap is not used)
       observeStagger('.about-section .col-xl-6:not(.about-reveal-wrap) .text, .about-section .col-lg-10 .text', 'p', { y: 18, staggerDelay: 0.08 });
 
-      // Section headers (outside .about-reveal-wrap)
+      // 3. Section Headers (Universal across all sections)
       toArray('.sec-title').forEach(function (secTitle) {
-        if (secTitle.closest('.about-reveal-wrap')) return;
-        observeStagger([secTitle], '.sub-title, .title, .text, .sec-title-desc', { y: 20, staggerDelay: 0.08 });
+        if (secTitle.closest('.about-reveal-wrap') || secTitle.dataset.motionObserved === '1') return;
+        observeStagger([secTitle], '.metrics-pill-badge, .sub-title, .title, .text, .sec-title-desc', { y: 24, staggerDelay: 0.075, duration: 0.65 });
       });
-      observeStagger('.metrics-header', '.metrics-pill-badge, .metrics-title, .metrics-sub-desc', { y: 20, staggerDelay: 0.08 });
-      observeStagger('.modular-section-header-wrap', '.metrics-pill-badge, .title, p, .modular-carousel-controls', { y: 20, staggerDelay: 0.07 });
+      observeStagger('.metrics-header', '.metrics-pill-badge, .metrics-title, .metrics-sub-desc', { y: 22, staggerDelay: 0.08 });
+      observeStagger('.modular-section-header-wrap', '.metrics-pill-badge, .title, .text, .modular-carousel-controls', { y: 24, staggerDelay: 0.075, duration: 0.65 });
 
-      // TrialOps360 Showcase Section (index.html)
-      observeStagger('.trialops-canvas-section .flagship-caps-grid', '.flagship-cap-item', { y: 22, scale: 0.96, staggerDelay: 0.08 });
-      observeStagger('.trialops-canvas-section .flagship-metrics-band', '.flagship-metric-pod', { y: 18, scale: 0.95, staggerDelay: 0.1 });
-      observeStagger('.trialops-canvas-section .trialops-canvas-visual-box', '', { x: 24, y: 16, scale: 0.97, duration: 0.75 });
-
-      // Card Grids on Home + Inner Pages
+      // 4. Demonstrated Impact Metrics Section (#metrics)
+      // 4 Hyper Stat Cards with 3D perspective entrance and live counter trigger
+      observeStagger('#metrics .row', '.hyper-ref-card', {
+        y: 46,
+        scale: 0.92,
+        rotateX: 8,
+        staggerDelay: 0.1,
+        duration: 0.75,
+        onEnter: function (rowEl) {
+          animateCounters(rowEl);
+        }
+      });
+      // Fallback for clean-stat-card on any inner page
       observeStagger('#metrics .row', '.clean-stat-card', { y: 28, scale: 0.96, staggerDelay: 0.09 });
+
+      // 5. Our Approach Section (#our-approach / .why-us-section)
+      // 3 Pillar Cards with 3D perspective cascade, watermark scale, and checkmark list reveals
+      observeStagger('#our-approach .row, .why-us-section .row', '.hyper-ref-card', {
+        y: 50,
+        scale: 0.92,
+        rotateX: 8,
+        staggerDelay: 0.12,
+        duration: 0.78,
+        onEnter: function (rowEl) {
+          // Watermark scale-in
+          var watermarks = toArray(rowEl.querySelectorAll('.hyper-card-watermark'));
+          if (watermarks.length) {
+            animate(watermarks, { scale: [0.6, 1], opacity: [0, 1] }, { duration: 0.75, delay: stagger(0.12), ease: EASE_OUT });
+          }
+          // Icon box subtle rotation pop
+          var iconBoxes = toArray(rowEl.querySelectorAll('.hyper-card-icon-box'));
+          if (iconBoxes.length) {
+            animate(iconBoxes, { scale: [0.75, 1], rotate: [-14, 0], opacity: [0, 1] }, { duration: 0.65, delay: stagger(0.1), ease: EASE_OUT });
+          }
+          // Bullet point cascade from left
+          var points = toArray(rowEl.querySelectorAll('.hyper-card-point-item'));
+          if (points.length) {
+            animate(points, { x: [-16, 0], opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.045, { startDelay: 0.22 }), ease: EASE_OUT });
+          }
+        }
+      });
       observeStagger('.why-us-section .row, .about-section .row', '.pillar-card-minimal', { y: 28, scale: 0.97, staggerDelay: 0.09 });
+
+      // 6. Featured Product: TrialOps360 Command Canvas (#flagship-product)
+      observeStagger('.trialops-canvas-section .col-xl-6:first-child', '.metrics-pill-badge, .flagship-heading, .flagship-tagline, .flagship-description', { y: 24, staggerDelay: 0.07, duration: 0.65 });
+      observeStagger('.trialops-canvas-section .flagship-caps-grid', '.flagship-cap-item', { y: 26, scale: 0.9, staggerDelay: 0.08, duration: 0.62 });
+      observeStagger('.trialops-canvas-section .flagship-metrics-band', '.flagship-metric-pod', { y: 22, scale: 0.85, staggerDelay: 0.09, duration: 0.62 });
+      observeStagger('.trialops-canvas-section .trialops-btn-group', 'a', { y: 18, staggerDelay: 0.08, duration: 0.58 });
+      observeStagger('.trialops-canvas-section .trialops-canvas-visual-box', '.trialops-img-frame', { x: 32, y: 24, scale: 0.92, duration: 0.85 });
+
+      // 7. Who It Is For Section (#who-it-is-for)
+      // 4 Audience Small Cards with 3D tilt perspective entrance
+      observeStagger('#who-it-is-for .row', '.audience-small-card', {
+        y: 44,
+        scale: 0.92,
+        rotateX: 8,
+        staggerDelay: 0.09,
+        duration: 0.7,
+        onEnter: function (rowEl) {
+          var icons = toArray(rowEl.querySelectorAll('.audience-card-icon'));
+          if (icons.length) {
+            animate(icons, { scale: [0.8, 1], rotate: [-12, 0] }, { duration: 0.55, delay: stagger(0.08), ease: EASE_OUT });
+          }
+        }
+      });
       observeStagger('#who-it-is-for .row', '.audience-card-v2', { y: 26, scale: 0.97, staggerDelay: 0.09 });
-      observeStagger('.modular-products-section .modular-products-swiper, .modular-products-section .row', '.modular-card-visual', { y: 24, staggerDelay: 0.08 });
+
+      // 8. Modular Outputs Swiper Carousel (#products)
+      observeStagger('.modular-products-section .modular-products-swiper', '.modular-card-visual', {
+        y: 36,
+        scale: 0.93,
+        staggerDelay: 0.085,
+        duration: 0.7
+      });
+      observeStagger('.modular-products-section .row', '.modular-card-visual', { y: 24, staggerDelay: 0.08 });
       observeStagger('.modern-faq-section .accordion, .modern-faq-section .row', '.modern-faq-card', { y: 20, staggerDelay: 0.07 });
 
-      // Contact Page Cards & Form
+      // 9. Contact Page Cards & Form
       observeStagger('.contact-details__info', 'li', { x: -20, y: 12, staggerDelay: 0.09 });
       observeStagger('.contact-details #contact_form', ':scope > .row, :scope > .mb-3, :scope > .mb-4', { y: 16, staggerDelay: 0.06 });
 
-      // Closing CTA
-      observeStagger('.cta-section-layout1 .outer-box', '.sec-title, .cta-action-wrap', { y: 24, staggerDelay: 0.12 });
+      // 10. Closing Call to Action Section (#cta)
+      observeStagger('.cta-section-layout1 .outer-box', '', { y: 36, scale: 0.95, duration: 0.78 });
+      observeStagger('.cta-section-layout1 .outer-box', '.sec-title, .cta-action-wrap a', { y: 24, staggerDelay: 0.09, duration: 0.65 });
     }
 
-    // 6. Subtle Scroll-Linked Parallax (Motion.scroll)
+    // 6. Interactive 3D Card Tilt on Mouse Movement
+    function setup3DCardTilt() {
+      if (window.innerWidth < 992) return; // Desktop only
+      var cards = toArray('.hyper-ref-card, .audience-small-card, .modular-card-visual');
+      cards.forEach(function (card) {
+        if (card.dataset.tiltInit === '1') return;
+        card.dataset.tiltInit = '1';
+
+        var rafId = null;
+        var targetRotateX = 0;
+        var targetRotateY = 0;
+        var currentRotateX = 0;
+        var currentRotateY = 0;
+        var isHovered = false;
+
+        function renderTilt() {
+          currentRotateX += (targetRotateX - currentRotateX) * 0.12;
+          currentRotateY += (targetRotateY - currentRotateY) * 0.12;
+
+          if (!isHovered && Math.abs(currentRotateX) < 0.05 && Math.abs(currentRotateY) < 0.05) {
+            card.style.transform = '';
+            rafId = null;
+            return;
+          }
+
+          card.style.transform = 'perspective(900px) rotateX(' + currentRotateX.toFixed(2) + 'deg) rotateY(' + currentRotateY.toFixed(2) + 'deg) translateY(-8px)';
+          rafId = requestAnimationFrame(renderTilt);
+        }
+
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+
+          // Dynamic radial spotlight follow
+          card.style.setProperty('--mouse-x', (x / rect.width * 100).toFixed(1) + '%');
+          card.style.setProperty('--mouse-y', (y / rect.height * 100).toFixed(1) + '%');
+
+          var centerX = rect.width / 2;
+          var centerY = rect.height / 2;
+          targetRotateX = ((y - centerY) / centerY) * -6.5;
+          targetRotateY = ((x - centerX) / centerX) * 6.5;
+          isHovered = true;
+
+          if (!rafId) {
+            rafId = requestAnimationFrame(renderTilt);
+          }
+        }, { passive: true });
+
+        card.addEventListener('mouseleave', function () {
+          isHovered = false;
+          targetRotateX = 0;
+          targetRotateY = 0;
+          if (!rafId) {
+            rafId = requestAnimationFrame(renderTilt);
+          }
+        }, { passive: true });
+      });
+    }
+
+    // 7. Subtle Scroll-Linked Parallax (Motion.scroll)
     function setupParallax() {
       if (window.innerWidth < 992) return;
       var parallaxTargets = ['.about-image-wrapper .image-inner', '.trialops-canvas-visual-box .trialops-img-frame'];
@@ -905,14 +1106,16 @@
         var el = document.querySelector(sel);
         if (!el) return;
         scroll(
-          animate(el, { y: [-10, 10] }, { ease: 'linear' }),
+          animate(el, { y: [-12, 12] }, { ease: 'linear' }),
           { target: el, offset: ['start end', 'end start'] }
         );
       });
     }
 
-    // 7. Interactive Hover & Spring Press Micro-Animations
+    // 8. Interactive Hover & Spring Press Micro-Animations
     function setupMicroInteractions() {
+      setup3DCardTilt();
+
       // Spring press feel on primary CTA buttons
       var buttonSelectors = [
         '.btn-style-one',
@@ -921,14 +1124,18 @@
         '.header-btn-main',
         '.trialops-primary-btn',
         '.trialops-ghost-btn',
+        '.cta-action-btn-primary',
+        '.cta-action-btn-secondary',
         '.cta-glass-btn',
         '.modular-action-btn',
+        '.modular-nav-btn',
+        '.scs-scroll-cue',
         '.back-to-top-btn'
       ];
       buttonSelectors.forEach(function (sel) {
         if (!document.querySelector(sel)) return;
         press(sel, function (el) {
-          animate(el, { scale: 0.96 }, SPRING_SNAPPY);
+          animate(el, { scale: 0.95 }, SPRING_SNAPPY);
           return function () {
             animate(el, { scale: 1 }, SPRING_SNAPPY).finished.then(function () {
               el.style.transform = '';
@@ -939,6 +1146,9 @@
 
       // Bouncy spring nudge on card icons when hovering cards
       var iconParents = [
+        { card: '.hyper-ref-card', icon: '.hyper-card-icon-box' },
+        { card: '#who-it-is-for .audience-small-card', icon: '.audience-card-icon' },
+        { card: '.modular-card-visual', icon: '.modular-card-glass-icon' },
         { card: '.pillar-card-minimal', icon: '.pillar-card-icon' },
         { card: '#who-it-is-for .audience-card-v2', icon: '.audience-icon-box-v2' },
         { card: '.flagship-cap-item', icon: 'i' },
@@ -949,7 +1159,7 @@
         hover(pair.card, function (cardEl) {
           var iconEl = cardEl.querySelector(pair.icon);
           if (!iconEl) return;
-          animate(iconEl, { scale: 1.09, rotate: -4 }, SPRING_SNAPPY);
+          animate(iconEl, { scale: 1.14, rotate: -5 }, SPRING_SNAPPY);
           return function () {
             animate(iconEl, { scale: 1, rotate: 0 }, SPRING_SNAPPY).finished.then(function () {
               iconEl.style.transform = '';
