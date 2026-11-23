@@ -32,21 +32,21 @@
     var mouse = {
       x: -9999,
       y: -9999,
-      radius: 120,
+      radius: 110,
       isHovered: false
     };
 
     function Particle(originX, originY, radius) {
       this.originX = originX;
       this.originY = originY;
-      this.x = originX + (Math.random() - 0.5) * 8;
-      this.y = originY + (Math.random() - 0.5) * 8;
+      this.x = originX + (Math.random() - 0.5) * 4;
+      this.y = originY + (Math.random() - 0.5) * 4;
       this.vx = 0;
       this.vy = 0;
       this.radius = radius;
       this.baseRadius = radius;
-      this.spring = 0.08 + Math.random() * 0.04;
-      this.friction = 0.82;
+      this.spring = 0.14 + Math.random() * 0.04;
+      this.friction = 0.85;
       this.activeGlow = 0;
     }
 
@@ -60,24 +60,24 @@
           var force = (mouse.radius - dist) / mouse.radius;
           var angle = Math.atan2(dy, dx);
 
-          // Radial repulsion
-          var repelStrength = force * 16;
+          // Fast, punchy instantaneous radial repulsion
+          var repelStrength = force * 38;
           var repelX = Math.cos(angle) * repelStrength;
           var repelY = Math.sin(angle) * repelStrength;
 
-          // Vortex / Orbital swirl matching Image 3
+          // Energetic vortex / orbital swirl
           var swirlAngle = angle + Math.PI / 2;
-          var swirlStrength = force * 9;
+          var swirlStrength = force * 22;
           var swirlX = Math.cos(swirlAngle) * swirlStrength;
           var swirlY = Math.sin(swirlAngle) * swirlStrength;
 
           this.vx += repelX + swirlX;
           this.vy += repelY + swirlY;
-          this.activeGlow = Math.min(1, this.activeGlow + 0.28);
+          this.activeGlow = Math.min(1, this.activeGlow + 0.45);
         }
       }
 
-      // Spring physics back to grid origin
+      // Snappy spring physics back to grid origin
       this.vx += (this.originX - this.x) * this.spring;
       this.vy += (this.originY - this.y) * this.spring;
       this.vx *= this.friction;
@@ -85,26 +85,7 @@
       this.x += this.vx;
       this.y += this.vy;
 
-      this.activeGlow = Math.max(0, this.activeGlow - 0.025);
-    };
-
-    Particle.prototype.draw = function (context) {
-      context.beginPath();
-      context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-
-      if (this.activeGlow > 0.08) {
-        // Dispersed / glowing blue-cyan look matching Image 3
-        var g = Math.floor(180 + 75 * this.activeGlow);
-        var b = Math.floor(225 + 30 * this.activeGlow);
-        context.fillStyle = 'rgba(140, ' + g + ', ' + b + ', ' + (0.75 + this.activeGlow * 0.25) + ')';
-        context.shadowColor = 'rgba(96, 165, 250, 0.85)';
-        context.shadowBlur = 6 * this.activeGlow;
-      } else {
-        // Clean crisp white LED dot matching Image 2
-        context.fillStyle = 'rgba(255, 255, 255, 0.94)';
-        context.shadowBlur = 0;
-      }
-      context.fill();
+      this.activeGlow = Math.max(0, this.activeGlow - 0.035);
     };
 
     function buildParticles() {
@@ -162,26 +143,121 @@
 
     canvas._rebuildParticles = buildParticles;
 
+    var isRunning = false;
+    var rafFooterId = null;
+
     function animate() {
+      if (!isRunning) return;
       ctx.clearRect(0, 0, width, height);
 
-      for (var i = 0; i < particles.length; i++) {
+      var len = particles.length;
+
+      // 1. Update physics for all particles
+      for (var i = 0; i < len; i++) {
         particles[i].update();
-        particles[i].draw(ctx);
       }
 
-      requestAnimationFrame(animate);
+      // 2. High-performance Batched Render - Batch A: Inactive crisp white LED dots
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.beginPath();
+      for (var j = 0; j < len; j++) {
+        var p = particles[j];
+        if (p.activeGlow <= 0.08) {
+          ctx.moveTo(p.x + p.radius, p.y);
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        }
+      }
+      ctx.fill();
+
+      // 3. Batch B: Active electric glowing particles (vibrant cyan halo + white core)
+      var hasActive = false;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.40)';
+      ctx.beginPath();
+      for (var k = 0; k < len; k++) {
+        var pa = particles[k];
+        if (pa.activeGlow > 0.08) {
+          hasActive = true;
+          var glowR = pa.radius * 2.4;
+          ctx.moveTo(pa.x + glowR, pa.y);
+          ctx.arc(pa.x, pa.y, glowR, 0, Math.PI * 2);
+        }
+      }
+      if (hasActive) {
+        ctx.fill();
+
+        // Batch C: Active inner electric cyan core
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.95)';
+        ctx.beginPath();
+        for (var m = 0; m < len; m++) {
+          var pac = particles[m];
+          if (pac.activeGlow > 0.08) {
+            var coreR = pac.radius * 1.35;
+            ctx.moveTo(pac.x + coreR, pac.y);
+            ctx.arc(pac.x, pac.y, coreR, 0, Math.PI * 2);
+          }
+        }
+        ctx.fill();
+      }
+
+      rafFooterId = requestAnimationFrame(animate);
     }
 
+    function startAnimation() {
+      if (!isRunning) {
+        isRunning = true;
+        animate();
+      }
+    }
+
+    function stopAnimation() {
+      isRunning = false;
+      if (rafFooterId) {
+        cancelAnimationFrame(rafFooterId);
+        rafFooterId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var footerObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            updateCanvasRect();
+            startAnimation();
+          } else {
+            stopAnimation();
+          }
+        });
+      }, { threshold: 0.01 });
+      footerObs.observe(container);
+    } else {
+      startAnimation();
+    }
+
+    // Cache canvas bounding rect to avoid layout reflows on high-frequency mousemove
+    var canvasRect = null;
+    function updateCanvasRect() {
+      if (canvas) {
+        canvasRect = canvas.getBoundingClientRect();
+      }
+    }
+    updateCanvasRect();
+    window.addEventListener('resize', updateCanvasRect, { passive: true });
+    window.addEventListener('scroll', updateCanvasRect, { passive: true });
+
     function updateMousePos(e) {
-      var rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      if (!canvasRect) updateCanvasRect();
+      mouse.x = e.clientX - canvasRect.left;
+      mouse.y = e.clientY - canvasRect.top;
       mouse.isHovered = true;
     }
 
     container.addEventListener('mousemove', updateMousePos);
-    container.addEventListener('mouseenter', function () { mouse.isHovered = true; });
+    container.addEventListener('mouseenter', function (e) {
+      updateCanvasRect();
+      mouse.x = e.clientX - (canvasRect ? canvasRect.left : 0);
+      mouse.y = e.clientY - (canvasRect ? canvasRect.top : 0);
+      mouse.isHovered = true;
+    });
     container.addEventListener('mouseleave', function () {
       mouse.isHovered = false;
       mouse.x = -9999;
@@ -190,9 +266,9 @@
 
     container.addEventListener('touchmove', function (e) {
       if (e.touches.length > 0) {
-        var rect = canvas.getBoundingClientRect();
-        mouse.x = e.touches[0].clientX - rect.left;
-        mouse.y = e.touches[0].clientY - rect.top;
+        if (!canvasRect) updateCanvasRect();
+        mouse.x = e.touches[0].clientX - canvasRect.left;
+        mouse.y = e.touches[0].clientY - canvasRect.top;
         mouse.isHovered = true;
       }
     }, { passive: true });
@@ -212,7 +288,7 @@
     });
 
     buildParticles();
-    animate();
+    // Animation is managed dynamically by IntersectionObserver above
   }
 
   window.initFooterParticles = initFooterParticles;

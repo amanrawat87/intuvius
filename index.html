@@ -1926,8 +1926,19 @@
 
       var clock = new THREE.Clock();
 
+      var isHeroVisible = true;
+      if ('IntersectionObserver' in window && hero) {
+        var heroObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            isHeroVisible = entry.isIntersecting;
+          });
+        }, { threshold: 0.01 });
+        heroObserver.observe(hero);
+      }
+
       function render() {
         requestAnimationFrame(render);
+        if (!isHeroVisible) return;
         var dt = clock.getDelta();
         var elapsed = clock.getElapsedTime();
         uTime.value = elapsed;
@@ -2015,10 +2026,15 @@
         var currentP = 0;
         var rafId = null;
 
+        var cachedWrapTop = 0;
+        var currentPinState = -1;
+
         function updateDimensions() {
           var vh = window.innerHeight || 900;
           wrap.style.height = (vh + runway) + 'px';
           frame.style.height = vh + 'px';
+          cachedWrapTop = wrap.offsetTop || 0;
+          currentPinState = -1;
         }
         updateDimensions();
 
@@ -2035,9 +2051,7 @@
 
           if (portalStage) {
             if (p <= 0.003) {
-              portalStage.style.display = 'flex';
-              portalStage.style.webkitMaskImage = 'none';
-              portalStage.style.maskImage = 'none';
+              portalStage.style.visibility = 'visible';
               portalStage.style.opacity = '1';
               portalStage.style.pointerEvents = 'auto';
 
@@ -2048,21 +2062,18 @@
               if (cue) { cue.style.opacity = '1'; }
               if (grid) { grid.style.transform = 'none'; grid.style.opacity = '1'; }
             } else if (p >= 0.95) {
-              portalStage.style.display = 'none';
+              portalStage.style.opacity = '0';
+              portalStage.style.visibility = 'hidden';
               portalStage.style.pointerEvents = 'none';
-              if (!hasTriggeredResize) {
-                hasTriggeredResize = true;
-                window.dispatchEvent(new Event('resize'));
-              }
             } else {
-              portalStage.style.display = 'flex';
+              portalStage.style.visibility = 'visible';
               portalStage.style.pointerEvents = p > 0.65 ? 'none' : 'auto';
 
               // Subtitle & cue fade out slowly and gracefully
               if (bottom) {
                 var botP = Math.min(1, p / 0.38);
                 bottom.style.opacity = String(Math.max(0, 1 - botP));
-                bottom.style.transform = 'translate3d(0, ' + (16 * botP) + 'px, 0)';
+                bottom.style.transform = 'translate3d(0, ' + (16 * botP).toFixed(1) + 'px, 0)';
               }
               if (cue) {
                 cue.style.opacity = String(Math.max(0, 1 - p / 0.32));
@@ -2071,16 +2082,17 @@
               // Split text lines parting with smooth leisurely ease
               var splitP = Math.min(1, p / 0.88);
               var splitEased = 1 - Math.pow(1 - splitP, 2.0);
-              var shiftVh = 38 * splitEased;
+              var vhPx = window.innerHeight || 900;
+              var shiftPx = (38 * vhPx / 100) * splitEased;
               var scaleLine = 1 + 1.12 * splitEased;
               var textOp = p < 0.32 ? 1 : Math.max(0, 1 - (p - 0.32) / 0.42);
 
               if (lineTop) {
-                lineTop.style.transform = 'translate3d(0, ' + (-shiftVh) + 'vh, 0) scale(' + scaleLine + ')';
+                lineTop.style.transform = 'translate3d(0, ' + (-shiftPx).toFixed(1) + 'px, 0) scale(' + scaleLine.toFixed(3) + ')';
                 lineTop.style.opacity = String(textOp);
               }
               if (lineBot) {
-                lineBot.style.transform = 'translate3d(0, ' + shiftVh + 'vh, 0) scale(' + scaleLine + ')';
+                lineBot.style.transform = 'translate3d(0, ' + shiftPx.toFixed(1) + 'px, 0) scale(' + scaleLine.toFixed(3) + ')';
                 lineBot.style.opacity = String(textOp);
               }
 
@@ -2090,25 +2102,17 @@
               var orbScale = 1 + 3.6 * orbEased;
               var orbRotate = 18 * orbP;
               if (orb) {
-                orb.style.transform = 'translate(-50%, -50%) scale(' + orbScale + ') rotate(' + orbRotate + 'deg)';
+                orb.style.transform = 'translate(-50%, -50%) scale(' + orbScale.toFixed(3) + ') rotate(' + orbRotate.toFixed(1) + 'deg)';
               }
 
               // Radar grid lines
               if (grid) {
-                grid.style.transform = 'scale(' + (1 + 0.50 * orbEased) + ')';
+                grid.style.transform = 'scale(' + (1 + 0.50 * orbEased).toFixed(3) + ')';
                 grid.style.opacity = String(Math.max(0, 1 - p * 0.78));
               }
 
-              // Circular Aperture Mask Opening: Deeper, slower curve for cinematic gradual unfold
-              var maxRadius = Math.max(window.innerWidth, window.innerHeight) * 0.95;
-              var holeProgress = Math.max(0, Math.min(1, (p - 0.05) / 0.85));
-              var holeEased = Math.pow(holeProgress, 1.75);
-              var holeRadius = holeEased * maxRadius;
-              var feather = 60 + 40 * holeProgress;
-              var maskStr = 'radial-gradient(circle at 50% 48%, transparent ' + holeRadius.toFixed(1) + 'px, #000 ' + (holeRadius + feather).toFixed(1) + 'px)';
-              portalStage.style.webkitMaskImage = maskStr;
-              portalStage.style.maskImage = maskStr;
-              portalStage.style.opacity = p > 0.80 ? String(Math.max(0, 1 - (p - 0.80) / 0.15)) : '1';
+              // Circular Aperture Opening (fade out backdrop smoothly without layer invalidation)
+              portalStage.style.opacity = p > 0.60 ? String(Math.max(0, 1 - (p - 0.60) / 0.35)) : '1';
             }
           }
         }
@@ -2129,29 +2133,22 @@
 
         function updatePortal() {
           var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-          var wrapTop = wrap.offsetTop;
-          var relativeScroll = scrollY - wrapTop;
-          var vh = window.innerHeight || 900;
+          var relativeScroll = scrollY - cachedWrapTop;
 
-          // 1. PINNING: Fixed while opening, then placed at exactly runway top so About Us connects seamlessly
-          if (relativeScroll < 0) {
-            frame.style.position = 'absolute';
-            frame.style.top = '0px';
-            frame.style.left = '0px';
-            frame.style.width = '100%';
-            frame.style.height = vh + 'px';
-          } else if (relativeScroll <= runway) {
-            frame.style.position = 'fixed';
-            frame.style.top = '0px';
-            frame.style.left = '0px';
-            frame.style.width = '100%';
-            frame.style.height = vh + 'px';
-          } else {
-            frame.style.position = 'absolute';
-            frame.style.top = runway + 'px';
-            frame.style.left = '0px';
-            frame.style.width = '100%';
-            frame.style.height = vh + 'px';
+          // 1. PINNING: Fixed while opening, only set style when pin state changes
+          var newPin = relativeScroll < 0 ? 0 : (relativeScroll <= runway ? 1 : 2);
+          if (newPin !== currentPinState) {
+            currentPinState = newPin;
+            if (newPin === 0) {
+              frame.style.position = 'absolute';
+              frame.style.top = '0px';
+            } else if (newPin === 1) {
+              frame.style.position = 'fixed';
+              frame.style.top = '0px';
+            } else {
+              frame.style.position = 'absolute';
+              frame.style.top = runway + 'px';
+            }
           }
 
           // Target aperture progress based on scroll
