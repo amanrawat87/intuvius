@@ -14,7 +14,8 @@
 
   function setupPageLoader() {
     var loader = document.querySelector('[data-loader]');
-    if (!loader) return;
+    if (!loader || loader.dataset.loaderInitialized === '1') return;
+    loader.dataset.loaderInitialized = '1';
 
     var root = document.documentElement;
     var gapEl = loader.querySelector('[data-loader-gap]');
@@ -25,7 +26,16 @@
 
     function finishCleanup() {
       root.classList.remove('has-loader', 'is-ready', 'is-filling', 'is-loaded');
+      if (loader && loader.parentNode) {
+        loader.parentNode.removeChild(loader);
+      }
       document.dispatchEvent(new CustomEvent('loader:complete'));
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
+        window.ScrollTrigger.refresh();
+      }
+      if (window.heroSwiperInstance && typeof window.heroSwiperInstance.update === 'function') {
+        window.heroSwiperInstance.update();
+      }
     }
 
     if (reducedMotion || !root.classList.contains('has-loader') || !gapEl || !countEl) {
@@ -934,15 +944,14 @@
 
     // 5. Scroll Reveal Orchestration across ALL Sections on Index & Inner Pages
     function setupScrollReveals() {
-      // 1. Clients / Trust Marquee & Orbital Strip
-      observeStagger('.clients-section.clients-orbital-strip', '.clients-marquee-viewport', { y: 24, duration: 0.7 });
-      observeStagger('.clients-section .outer-box', '.client-title, .clients-swiper', { y: 20, staggerDelay: 0.1 });
-
-      // 2. About Us Section (#about)
+      // 2. About Us Section (#about) & Clubbed Mission/Vision/Values
       // Left Image & Badge
       observeStagger('.about-image-wrapper', '.image-inner, .experience-badge', { y: 36, scale: 0.94, staggerDelay: 0.14, duration: 0.78 });
       // Inner pages fallback (where .about-reveal-wrap is not used)
       observeStagger('.about-section .col-xl-6:not(.about-reveal-wrap) .text, .about-section .col-lg-10 .text', 'p', { y: 18, staggerDelay: 0.08 });
+      // Clubbed Mission & Vision + Core Values (about.html)
+      observeStagger('#mission-vision-values .row', '.compact-mv-card', { y: 26, scale: 0.96, staggerDelay: 0.1, duration: 0.65 });
+      observeStagger('#mission-vision-values .row', '.compact-value-card', { y: 24, scale: 0.95, staggerDelay: 0.08, duration: 0.6 });
 
       // 3. Section Headers (Universal across all sections)
       toArray('.sec-title').forEach(function (secTitle) {
@@ -952,22 +961,7 @@
       observeStagger('.metrics-header', '.metrics-pill-badge, .metrics-title, .metrics-sub-desc', { y: 22, staggerDelay: 0.08 });
       observeStagger('.modular-section-header-wrap', '.metrics-pill-badge, .title, .text, .modular-carousel-controls', { y: 24, staggerDelay: 0.075, duration: 0.65 });
 
-      // 4. Demonstrated Impact Metrics Section (#metrics)
-      // 4 Hyper Stat Cards with 3D perspective entrance and live counter trigger
-      observeStagger('#metrics .row', '.hyper-ref-card', {
-        y: 46,
-        scale: 0.92,
-        rotateX: 8,
-        staggerDelay: 0.1,
-        duration: 0.75,
-        onEnter: function (rowEl) {
-          animateCounters(rowEl);
-        }
-      });
-      // Fallback for clean-stat-card on any inner page
-      observeStagger('#metrics .row', '.clean-stat-card', { y: 28, scale: 0.96, staggerDelay: 0.09 });
-
-      // 5. Our Approach Section (#our-approach / .why-us-section)
+      // 4. Our Approach & Pillar Sections (#our-approach / .why-us-section)
       // 3 Pillar Cards with 3D perspective cascade, watermark scale, and checkmark list reveals
       observeStagger('#our-approach .row, .why-us-section .row', '.hyper-ref-card', {
         y: 50,
@@ -993,16 +987,16 @@
           }
         }
       });
-      observeStagger('.why-us-section .row, .about-section .row', '.pillar-card-minimal', { y: 28, scale: 0.97, staggerDelay: 0.09 });
+      observeStagger('.why-us-section .row, .about-section .row, .journey-team-section .row', '.pillar-card-minimal', { y: 28, scale: 0.97, staggerDelay: 0.09 });
 
-      // 6. Featured Product: TrialOps360 Command Canvas (#flagship-product)
+      // 5. Featured Product: TrialOps360 Command Canvas (#flagship-product)
       observeStagger('.trialops-canvas-section .col-xl-6:first-child', '.metrics-pill-badge, .flagship-heading, .flagship-tagline, .flagship-description', { y: 24, staggerDelay: 0.07, duration: 0.65 });
       observeStagger('.trialops-canvas-section .flagship-caps-grid', '.flagship-cap-item', { y: 26, scale: 0.9, staggerDelay: 0.08, duration: 0.62 });
       observeStagger('.trialops-canvas-section .flagship-metrics-band', '.flagship-metric-pod', { y: 22, scale: 0.85, staggerDelay: 0.09, duration: 0.62 });
       observeStagger('.trialops-canvas-section .trialops-btn-group', 'a', { y: 18, staggerDelay: 0.08, duration: 0.58 });
       observeStagger('.trialops-canvas-section .trialops-canvas-visual-box', '.trialops-img-frame', { x: 32, y: 24, scale: 0.92, duration: 0.85 });
 
-      // 7. Who It Is For Section (#who-it-is-for)
+      // 6. Who It Is For Section (#who-it-is-for)
       // 4 Audience Small Cards with 3D tilt perspective entrance
       observeStagger('#who-it-is-for .row', '.audience-small-card', {
         y: 44,
@@ -1019,13 +1013,7 @@
       });
       observeStagger('#who-it-is-for .row', '.audience-card-v2', { y: 26, scale: 0.97, staggerDelay: 0.09 });
 
-      // 8. Modular Outputs Swiper Carousel (#products)
-      observeStagger('.modular-products-section .modular-products-swiper', '.modular-card-visual', {
-        y: 36,
-        scale: 0.93,
-        staggerDelay: 0.085,
-        duration: 0.7
-      });
+      // 7. TrialOps360 Outputs & FAQs (trialops360.html)
       observeStagger('.modular-products-section .row', '.modular-card-visual', { y: 24, staggerDelay: 0.08 });
       observeStagger('.modern-faq-section .accordion, .modern-faq-section .row', '.modern-faq-card', { y: 20, staggerDelay: 0.07 });
 

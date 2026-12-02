@@ -17,7 +17,7 @@
         <div class="logo-box">
           <div class="logo">
             <a href="index.html" class="d-inline-flex align-items-center text-decoration-none">
-              <img src="images/logo-intuivus-white.png" alt="Intuivus" style="height: 48px; width: auto; object-fit: contain;">
+              <img src="images/logo-intuivus-color.png" alt="Intuivus" style="height: 48px; width: auto; object-fit: contain;">
             </a>
           </div>
         </div>
@@ -100,7 +100,7 @@
       <div class="upper-box">
         <div class="nav-logo">
           <a href="index.html" class="d-inline-flex align-items-center text-decoration-none">
-            <img src="images/logo-intuivus-white.png" alt="Intuivus" style="height: 44px; width: auto; object-fit: contain;">
+            <img src="images/logo-intuivus-color.png" alt="Intuivus" style="height: 44px; width: auto; object-fit: contain;">
           </a>
         </div>
         <div class="close-btn" aria-label="Close navigation menu" role="button" tabindex="0">
@@ -127,7 +127,7 @@
       <div class="inner-container">
         <div class="logo">
           <a href="index.html" class="d-inline-flex align-items-center text-decoration-none">
-            <img src="images/logo-intuivus-white.png" alt="Intuivus" style="height: 48px; width: auto; object-fit: contain;">
+            <img src="images/logo-intuivus-color.png" alt="Intuivus" style="height: 48px; width: auto; object-fit: contain;">
           </a>
         </div>
 
@@ -229,7 +229,7 @@
 
       <div class="footer-copy-row">
         <span>&copy; 2026 ALL RIGHTS RESERVED</span>
-        <span>INTUIVUS &bull; CONNECTED INTELLIGENCE</span>
+        <span>INTUIVUS &mdash; CONNECTED INTELLIGENCE</span>
         <span class="footer-dev-credit">Developed by <a href="https://www.thewebtycoons.com/" target="_blank" rel="noopener noreferrer">Web Tycoons</a></span>
       </div>
     </div>
@@ -268,7 +268,7 @@
           <div class="col-md-7 p-4 p-lg-4 demo-modal-form-col">
             <div class="demo-modal-header mb-3">
               <span class="metrics-pill-badge mb-2">
-                <span class="badge-dot">●</span> 30-Min Walkthrough
+                30-Min Walkthrough
               </span>
               <h3 class="title fw-bold mb-1" id="requestDemoModalLabel" style="color: #0f172a; font-size: 1.35rem; line-height: 1.25;">Request a Product Demo</h3>
               <p class="mb-0" style="color: #64748b; font-size: 0.82rem;">Fill in your details below and our clinical team will confirm your session.</p>
@@ -577,11 +577,13 @@
 
   async function initPartials() {
     initDemoModalHandler();
-    await loadPartial('#site-header', 'partials/header.html?v=9.3', EMBEDDED_HEADER_HTML);
+    await loadPartial('#site-header', 'partials/header.html?v=10.0', EMBEDDED_HEADER_HTML);
     attachMobileMenuToBody();
-    if (document.body && document.body.classList.contains('home-page-tlp')) {
-      var heroLogo = document.querySelector('.main-header.header-style-two .logo-box .logo img');
-      if (heroLogo) heroLogo.src = 'images/logo-intuivus-white.png'; heroLogo.style.height = '48px'; heroLogo.style.width = 'auto';
+    var heroLogo = document.querySelector('.main-header.header-style-two .logo-box .logo img');
+    if (heroLogo) {
+      heroLogo.src = 'images/logo-intuivus-color.png';
+      heroLogo.style.height = '48px';
+      heroLogo.style.width = 'auto';
     }
     syncThemeNavigation();
     await loadPartial('#site-footer', 'partials/footer.html?v=10.0', EMBEDDED_FOOTER_HTML);

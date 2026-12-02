@@ -5496,3 +5496,728 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
     left: 140%;
   }
 }
+
+/* ==========================================================================
+   CLIENT FEEDBACK REVISION: FULL LIGHT THEME, ZERO DOTS, CONSISTENT FONTS
+   ========================================================================== */
+
+/* 1. Typography Consistency & Complete Removal of Italics */
+html,
+body,
+p,
+span,
+li,
+a,
+input,
+textarea,
+select,
+label,
+button {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-style: normal !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title,
+.hyper-title,
+.page-modern-title,
+.flagship-heading,
+.scs-portal-title,
+.compact-mv-title,
+.compact-value-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-style: normal !important;
+}
+
+.sec-title .h1 span,
+.sec-title .title span,
+.cta-section-layout1 .sec-title .title span,
+.approach-gradient-text,
+.cta-title-gradient,
+.gradient-text {
+  font-family: inherit !important;
+  font-style: normal !important;
+}
+
+/* 2. Remove ALL Decorative Dots & Emoji Lookalikes Everywhere */
+.badge-dot,
+.metrics-pill-badge .badge-dot,
+.sec-title .sub-title .badge-dot,
+.hyper-btn .btn-sq,
+.btn-sq,
+.hyper-dots-canvas,
+.clients-orbital-dots,
+.scs-dot,
+.scs-hex-node,
+.scs-hex-core-dot {
+  display: none !important;
+}
+
+.audience-card-badge::before {
+  display: none !important;
+  content: none !important;
+}
+
+.scs-sep {
+  color: rgba(109, 40, 217, 0.35) !important;
+  font-weight: 400 !important;
+}
+
+/* Pill badges without dot: crisp padding */
+.metrics-pill-badge,
+.sec-title .sub-title {
+  gap: 0 !important;
+  padding: 6px 16px !important;
+}
+
+/* Convert Hero & Swiper pagination dots into clean horizontal dash bars */
+.hyper-swiper-pagination .swiper-pagination-bullet,
+.swiper-pagination-bullet {
+  width: 24px !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(15, 23, 42, 0.18) !important;
+  opacity: 1 !important;
+  transition: all 0.25s ease !important;
+}
+
+.hyper-swiper-pagination .swiper-pagination-bullet-active,
+.swiper-pagination-bullet-active {
+  width: 38px !important;
+  background: #6D28D9 !important;
+}
+
+/* Light theme global canvas & scrollbar */
+html {
+  scrollbar-color: #CBD5E1 #F8FAFC !important;
+  background-color: #FFFFFF !important;
+}
+
+body,
+.page-wrapper {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border: 2px solid #F8FAFC !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED !important;
+}
+
+/* 3. Light Main Header & Navigation */
+.main-header.header-style-two {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+}
+
+.main-header .logo-box .logo img {
+  filter: none !important;
+}
+
+.main-header .main-menu .navigation > li > a,
+.main-menu .navigation > li > a {
+  color: #0F172A !important;
+}
+
+.main-header .main-menu .navigation > li:hover > a,
+.main-header .main-menu .navigation > li.current > a,
+.main-menu .navigation > li:hover > a,
+.main-menu .navigation > li.current > a {
+  color: #6D28D9 !important;
+}
+
+.main-header .action-box .header-btn-secondary,
+.header-btn-secondary {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+.main-header .action-box .header-btn-secondary:hover,
+.header-btn-secondary:hover {
+  background: #F8FAFC !important;
+  border-color: #7C3AED !important;
+  color: #6D28D9 !important;
+}
+
+/* Light Technology Dropdown Menu */
+.main-menu .navigation > li.dropdown > ul.nav-dropdown-menu,
+.main-header .main-menu .navigation > li.dropdown > ul.nav-dropdown-menu,
+.main-menu .navigation > li > ul {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 0 20px rgba(124, 58, 237, 0.06) !important;
+}
+
+.nav-dd-title {
+  color: #090724 !important;
+}
+
+.nav-dd-desc {
+  color: #64748B !important;
+}
+
+.nav-dd-icon {
+  background: #F5F3FF !important;
+  color: #6D28D9 !important;
+  border: 1px solid rgba(124, 58, 237, 0.18) !important;
+}
+
+.nav-dd-card:hover {
+  background: #F8F6FF !important;
+}
+
+.nav-dd-card:hover .nav-dd-desc {
+  color: #334155 !important;
+}
+
+.nav-dd-arrow {
+  color: #94A3B8 !important;
+}
+
+.nav-dd-card:hover .nav-dd-arrow {
+  color: #6D28D9 !important;
+}
+
+@media (max-width: 991px) {
+  .main-header .mobile-nav-toggler {
+    background: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+
+  .main-header .mobile-nav-toggler:hover,
+  .main-header .mobile-nav-toggler:active {
+    background: #F5F3FF !important;
+    border-color: #7C3AED !important;
+    color: #6D28D9 !important;
+  }
+}
+
+/* Light Mobile Menu Drawer */
+.mobile-menu .menu-backdrop {
+  background: rgba(15, 23, 42, 0.45) !important;
+}
+
+.mobile-menu .menu-box {
+  background: #FFFFFF !important;
+  border-left: 1px solid #E2E8F0 !important;
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.14) !important;
+}
+
+.mobile-menu .upper-box {
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.mobile-menu .close-btn {
+  background: #F8FAFC !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+.mobile-menu .navigation li {
+  border-bottom: 1px solid #F1F5F9 !important;
+}
+
+.mobile-menu .navigation li > a {
+  color: #0F172A !important;
+}
+
+.mobile-menu .navigation li:hover > a,
+.mobile-menu .navigation li.current > a {
+  color: #6D28D9 !important;
+  background: #F8F6FF !important;
+}
+
+.mobile-menu .navigation li.dropdown .dropdown-btn {
+  background: #F1F5F9 !important;
+  color: #475569 !important;
+}
+
+.mobile-menu .navigation li.dropdown > ul {
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+.mobile-menu .navigation li.dropdown > ul .nav-dd-title {
+  color: #090724 !important;
+}
+
+.mobile-menu .navigation li.dropdown > ul .nav-dd-desc {
+  color: #64748B !important;
+}
+
+.mobile-menu .drawer-cta-box {
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+/* 4. Inner Page Breadcrumb Banners (.page-title-modern) with Black Overlay + Clinical Photography */
+.page-title,
+.page-title-modern,
+.page-title-contact {
+  background:
+    linear-gradient(
+      105deg,
+      rgba(6, 5, 14, 0.84) 0%,
+      rgba(8, 6, 18, 0.74) 55%,
+      rgba(6, 5, 14, 0.62) 100%
+    ),
+    url('../images/resource/about-clinical-research.jpg') center 38% / cover no-repeat !important;
+  background-color: #06050E !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+@media (max-width: 767.98px) {
+  .page-title,
+  .page-title-modern,
+  .page-title-contact {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 5, 14, 0.84) 0%,
+        rgba(8, 6, 18, 0.78) 100%
+      ),
+      url('../images/resource/about-clinical-research.jpg') center 38% / cover no-repeat !important;
+  }
+}
+
+.page-modern-title,
+.page-title .title,
+.page-title-contact .page-modern-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.page-modern-subtitle,
+.page-title .text {
+  color: rgba(226, 232, 240, 0.88) !important;
+  text-shadow: none !important;
+}
+
+.page-modern-breadcrumb li,
+.page-breadcrumb li,
+.page-modern-breadcrumb li a,
+.page-breadcrumb li a {
+  color: rgba(226, 232, 240, 0.78) !important;
+}
+
+.page-modern-breadcrumb .sep,
+.page-breadcrumb .sep {
+  color: rgba(148, 163, 184, 0.65) !important;
+}
+
+.page-modern-breadcrumb .active,
+.page-modern-breadcrumb li.active,
+.page-breadcrumb .active,
+.page-breadcrumb li:last-child {
+  color: #C084FC !important;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 55%, #9333EA 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Preserve bright gradient inside intentional dark accent boxes */
+.page-title-modern .gradient-text,
+.page-title .gradient-text,
+.page-title-contact .gradient-text,
+.cta-section-layout1 .outer-box .gradient-text,
+.trialops-redesigned-cta-box .gradient-text,
+.demo-modal-media-col .gradient-text,
+.contact-details-dark-card .gradient-text {
+  background: linear-gradient(135deg, #ffffff 30%, #c084fc 70%, #a855f7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* 5. Light Homepage Scroll Portal & Main Hero */
+.scs-portal-hero-wrap {
+  background: #FFFFFF !important;
+}
+
+.scs-portal-stage {
+  background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FAF8FF 62%, #EFEBFB 100%) !important;
+}
+
+.scs-hex-sub-outer {
+  stroke: rgba(124, 58, 237, 0.22) !important;
+}
+
+.scs-hex-svg {
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.14)) !important;
+}
+
+.scs-hex-aura {
+  background: radial-gradient(circle at center, rgba(168, 85, 247, 0.14) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 72%) !important;
+}
+
+.scs-line-top {
+  color: #090724 !important;
+}
+
+.scs-line-bot {
+  color: #6D28D9 !important;
+}
+
+.scs-line-glow {
+  text-shadow: 0 0 14px rgba(124, 58, 237, 0.18) !important;
+  opacity: 0.22 !important;
+}
+
+.scs-portal-sub {
+  color: #475569 !important;
+}
+
+.scs-scroll-cue {
+  color: #475569 !important;
+}
+
+.scs-scroll-cue i,
+.scs-scroll-cue:hover {
+  color: #6D28D9 !important;
+}
+
+.scs-portal-marquee {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+.scs-marquee-track {
+  color: #475569 !important;
+}
+
+/* 5b. Restore Dark Hero Showcase Section (#hero-showcase) — Zero Dots, Clean Typography */
+#hero-showcase.hyper-hero-section,
+.hyper-hero-section,
+.scs-portal-sticky-frame .hyper-hero-section {
+  background: radial-gradient(ellipse at 65% 45%, #120926 0%, #070512 52%, #050508 100%) !important;
+}
+
+.hyper-title {
+  color: #FFFFFF !important;
+}
+
+.hyper-accent {
+  background: linear-gradient(135deg, #A855F7 0%, #C084FC 45%, #E9D5FF 90%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.hyper-desc {
+  color: #B4C0D3 !important;
+}
+
+.hyper-btn-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: none !important;
+}
+
+.hyper-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+.hyper-nav-btn {
+  background: rgba(15, 12, 30, 0.72) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+.hyper-nav-btn:hover {
+  background: rgba(124, 58, 237, 0.45) !important;
+  color: #FFFFFF !important;
+  border-color: #A855F7 !important;
+}
+
+.hyper-ink-canvas {
+  opacity: 0.88 !important;
+  mix-blend-mode: screen !important;
+  filter: blur(14px) saturate(1.3) !important;
+}
+
+.hyper-cursor-spotlight {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(124, 58, 237, 0.12) 45%, transparent 72%) !important;
+  mix-blend-mode: screen !important;
+}
+
+.hyper-swiper-pagination .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.hyper-swiper-pagination .swiper-pagination-bullet-active {
+  background: #7C3AED !important;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.7) !important;
+}
+
+/* 6. Light Background Homepage Sections (#who-it-is-for & cleaner textures) */
+#who-it-is-for.testimonial-section {
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+#who-it-is-for::before {
+  background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.06) 0%, transparent 70%) !important;
+}
+
+#who-it-is-for .audience-small-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05) !important;
+}
+
+#who-it-is-for .audience-small-card:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(124, 58, 237, 0.4) !important;
+  box-shadow: 0 18px 40px rgba(124, 58, 237, 0.12), 0 6px 16px rgba(15, 23, 42, 0.05) !important;
+}
+
+#who-it-is-for .audience-card-title {
+  color: #090724 !important;
+}
+
+#who-it-is-for .audience-card-desc {
+  color: #475569 !important;
+}
+
+#who-it-is-for .audience-card-icon {
+  background: #F5F3FF !important;
+  border: 1px solid rgba(124, 58, 237, 0.2) !important;
+  color: #6D28D9 !important;
+}
+
+#who-it-is-for .audience-card-tag {
+  background: #F5F3FF !important;
+  border: 1px solid rgba(124, 58, 237, 0.2) !important;
+  color: #6D28D9 !important;
+}
+
+#who-it-is-for .audience-card-footer {
+  border-top: 1px solid #F1F5F9 !important;
+}
+
+#who-it-is-for .audience-card-badge {
+  color: #0369A1 !important;
+  background: rgba(14, 165, 233, 0.08) !important;
+  border: 1px solid rgba(14, 165, 233, 0.22) !important;
+}
+
+/* Remove any dot patterns from white/canvas sections */
+.trialops-canvas-section,
+.why-us-section,
+.about-section {
+  background-image:
+    linear-gradient(to right, rgba(99, 50, 209, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 50, 209, 0.03) 1px, transparent 1px) !important;
+  background-size: 36px 36px !important;
+}
+
+/* 7. About Page Clubbed Mission, Vision & Core Values Compact Cards */
+.compact-mv-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.compact-mv-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%);
+}
+
+.compact-mv-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.1);
+}
+
+.compact-mv-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #F5F3FF;
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  color: #6D28D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.compact-mv-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #090724;
+}
+
+.compact-mv-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.compact-value-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 20px 20px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.compact-value-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.09);
+}
+
+.compact-value-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.compact-value-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #F5F3FF;
+  color: #6D28D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.compact-value-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6D28D9;
+  background: #F5F3FF;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.compact-value-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #090724;
+  margin-bottom: 6px;
+}
+
+.compact-value-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* 8. TrialOps360 Light Theme Overrides for Formerly-Dark Sections */
+.trialops-hero-section.section-white {
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.trialops-hero-section.section-white::before {
+  display: none !important;
+}
+
+.trialops-hero-section.section-white .trialops-ghost-btn {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #090724 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+}
+
+.trialops-hero-section.section-white .trialops-ghost-btn:hover {
+  background: #F5F3FF !important;
+  border-color: #7C3AED !important;
+  color: #6D28D9 !important;
+}
+
+.section-white .step-card-compact,
+.section-white .compact-pillar-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04) !important;
+}
+
+.section-white .step-card-compact .step-badge-num {
+  background: #F5F3FF !important;
+  color: #6D28D9 !important;
+  border: 1px solid rgba(124, 58, 237, 0.22) !important;
+}
+
+.section-white .compact-pillar-card .pillar-card-title {
+  color: #090724 !important;
+}
+
+/* Clean pill badge inside dark accent sections */
+.cta-section-layout1 .metrics-pill-badge,
+.trialops-redesigned-cta-box .metrics-pill-badge,
+.contact-details-dark-card .metrics-pill-badge {
+  background: rgba(124, 58, 237, 0.22) !important;
+  border: 1px solid rgba(192, 132, 252, 0.35) !important;
+  color: #E9D5FF !important;
+}
+
+/* Override light pill badges inside light sections (higher specificity over legacy .who-it-is-for-box / .sec-title.light rules) */
+.sec-title.light .metrics-pill-badge,
+.light .metrics-pill-badge,
+.who-it-is-for-box .metrics-pill-badge,
+#who-it-is-for .metrics-pill-badge {
+  background: #F3EEFF !important;
+  border: 1px solid rgba(124, 58, 237, 0.22) !important;
+  color: #6D28D9 !important;
+}
+
+@media (max-width: 767.98px) {
+  .page-title-modern {
+    padding-top: 96px !important;
+    padding-bottom: 32px !important;
+  }
+}
+
+.tycoon-footer .footer-copy-row,
+.tycoon-footer .footer-copy-row span {
+  color: rgba(203, 213, 225, 0.78) !important;
+}

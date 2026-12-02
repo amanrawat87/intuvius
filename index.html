@@ -65,7 +65,6 @@
         <section class="hyper-hero-section" id="hero-showcase">
       <!-- 3D Concentric Toroidal Metallic Ribbon & Authentic Eulerian Fluid Interactive Stage -->
       <div class="hyper-torus-stage" id="hyperTorusStage" aria-hidden="true">
-        <canvas id="hyperDotsCanvas" class="hyper-dots-canvas" aria-hidden="true"></canvas>
         <canvas id="hyperRibbonCanvas" class="hyper-ribbon-canvas" aria-hidden="true"></canvas>
         <canvas id="hyperInkCanvas" class="hyper-ink-canvas" aria-hidden="true"></canvas>
         <div class="hyper-cursor-spotlight" id="hyperSpotlight" aria-hidden="true"></div>
@@ -96,12 +95,11 @@
                   </p>
                   <div class="hyper-actions">
                     <a href="#about" class="hyper-btn hyper-btn-secondary">
-                      <span class="btn-sq" aria-hidden="true">■</span>
                       <span>Read Overview</span>
                     </a>
                     <a href="#requestDemoModal" data-bs-toggle="modal" data-bs-target="#requestDemoModal" class="hyper-btn hyper-btn-primary">
-                      <span class="btn-sq" aria-hidden="true">■</span>
                       <span>Request a Demo</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -129,12 +127,11 @@
                   </p>
                   <div class="hyper-actions">
                     <a href="contact.html?enquiry=pricing" class="hyper-btn hyper-btn-secondary">
-                      <span class="btn-sq" aria-hidden="true">■</span>
                       <span>Cost Models</span>
                     </a>
                     <a href="contact.html?enquiry=budget" class="hyper-btn hyper-btn-primary">
-                      <span class="btn-sq" aria-hidden="true">■</span>
                       <span>Get Instant Budget</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -162,12 +159,11 @@
                   </p>
                   <div class="hyper-actions">
                     <a href="#about" class="hyper-btn hyper-btn-secondary">
-                      <span class="btn-sq" aria-hidden="true">■</span>
                       <span>Explore Platform</span>
                     </a>
                     <a href="#requestDemoModal" data-bs-toggle="modal" data-bs-target="#requestDemoModal" class="hyper-btn hyper-btn-primary">
-                      <span class="btn-sq" aria-hidden="true">■</span>
                       <span>Schedule Walkthrough</span>
+                      <i class="fa-solid fa-arrow-right"></i>
                     </a>
                   </div>
                 </div>
@@ -240,14 +236,6 @@
           <!-- Outer Radiant Hexagon Stroke -->
           <polygon class="scs-hex-stroke-glow" points="250,15 475,145 475,395 250,525 25,395 25,145" />
           <polygon class="scs-hex-stroke-main" points="250,15 475,145 475,395 250,525 25,395 25,145" />
-
-          <!-- Hexagon Vertex Ticks / Laser Precision Nodes -->
-          <circle cx="250" cy="15" r="3.5" class="scs-hex-node" />
-          <circle cx="475" cy="145" r="3.5" class="scs-hex-node" />
-          <circle cx="475" cy="395" r="3.5" class="scs-hex-node" />
-          <circle cx="250" cy="525" r="3.5" class="scs-hex-node" />
-          <circle cx="25" cy="395" r="3.5" class="scs-hex-node" />
-          <circle cx="25" cy="145" r="3.5" class="scs-hex-node" />
         </svg>
       </div>
 
@@ -275,20 +263,20 @@
         </a>
         <div class="scs-portal-marquee" aria-hidden="true">
           <div class="scs-marquee-track">
-            <span>PHARMA SPONSORS</span><i class="scs-dot"></i>
-            <span>CRO LEADERSHIP</span><i class="scs-dot"></i>
-            <span>TRIALOPS360</span><i class="scs-dot"></i>
-            <span>STUDY BUDGETING</span><i class="scs-dot"></i>
-            <span>SITE SELECTION</span><i class="scs-dot"></i>
-            <span>TIMELINE PLANNING</span><i class="scs-dot"></i>
-            <span>EXECUTION SYSTEMS</span><i class="scs-dot"></i>
-            <span>PHARMA SPONSORS</span><i class="scs-dot"></i>
-            <span>CRO LEADERSHIP</span><i class="scs-dot"></i>
-            <span>TRIALOPS360</span><i class="scs-dot"></i>
-            <span>STUDY BUDGETING</span><i class="scs-dot"></i>
-            <span>SITE SELECTION</span><i class="scs-dot"></i>
-            <span>TIMELINE PLANNING</span><i class="scs-dot"></i>
-            <span>EXECUTION SYSTEMS</span><i class="scs-dot"></i>
+            <span>PHARMA SPONSORS</span><span class="scs-sep">/</span>
+            <span>CRO LEADERSHIP</span><span class="scs-sep">/</span>
+            <span>TRIALOPS360</span><span class="scs-sep">/</span>
+            <span>STUDY BUDGETING</span><span class="scs-sep">/</span>
+            <span>SITE SELECTION</span><span class="scs-sep">/</span>
+            <span>TIMELINE PLANNING</span><span class="scs-sep">/</span>
+            <span>EXECUTION SYSTEMS</span><span class="scs-sep">/</span>
+            <span>PHARMA SPONSORS</span><span class="scs-sep">/</span>
+            <span>CRO LEADERSHIP</span><span class="scs-sep">/</span>
+            <span>TRIALOPS360</span><span class="scs-sep">/</span>
+            <span>STUDY BUDGETING</span><span class="scs-sep">/</span>
+            <span>SITE SELECTION</span><span class="scs-sep">/</span>
+            <span>TIMELINE PLANNING</span><span class="scs-sep">/</span>
+            <span>EXECUTION SYSTEMS</span><span class="scs-sep">/</span>
           </div>
         </div>
       </div>
@@ -316,7 +304,7 @@
           <div class="col-xl-6 col-lg-6 about-reveal-wrap ps-xl-4" data-aos="fade-left" data-aos-duration="1000">
             <div class="sec-title mb-4">
               <span class="metrics-pill-badge mb-3">
-                <span class="badge-dot">●</span> Who We Are
+                Who We Are
               </span>
               <h2 class="title about-reveal-title" style="color: #0B2230; font-weight: 700;">About Intuivus</h2>
             </div>
@@ -338,94 +326,12 @@
     </section>
     <!-- End About Us Section -->
 
-    <!-- Dark Obsidian 4-Card Section (TrialOps360 Outputs Overview) -->
-    <!-- 4-Card Section: Protocol Synopsis to Live Execution (Exact Image 1 Spec) -->
-    <!-- Demonstrated Impact Metrics Section (Exact Image 2 Spec with Image 1 Card Design) -->
-    <section class="metrics-section synopsis-flow-section pt-60 pb-60" id="metrics">
-      <div class="container">
-        <div class="sec-title text-center light mb-35" data-aos="fade-up">
-          <span class="metrics-pill-badge mb-3">
-            <span class="badge-dot">●</span> Demonstrated Impact
-          </span>
-          <h2 class="title" style="color: #ffffff; font-weight: 800; font-size: clamp(26px, 5.5vw, 42px); line-height: 1.2;">
-            Engineered for Velocity, <span style="color: #C084FC;">Backed by Numbers</span>
-          </h2>
-          <div class="text mx-auto mt-2" style="max-width: 720px; color: #cbd5e1; font-size: 1.05rem; line-height: 1.6;">
-            Empirical operational benchmarks across Phase I&ndash;IV clinical programs worldwide.
-          </div>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-          <!-- Card 1: Faster Study Startup -->
-          <div class="col-xl-3 col-lg-6 col-md-6 col-12" data-aos="fade-up" data-aos-delay="100">
-            <div class="hyper-ref-card">
-              <div class="hyper-card-glow-bg" aria-hidden="true"></div>
-              
-              <div class="hyper-card-content text-center">
-                <div class="hyper-stat-number">35%</div>
-                <h3 class="hyper-card-title">Faster Study Startup</h3>
-                <div class="hyper-step-tags justify-content-center">
-                  <span class="hyper-tag">vs. SSU Benchmarks</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: eClinical Connectors -->
-          <div class="col-xl-3 col-lg-6 col-md-6 col-12" data-aos="fade-up" data-aos-delay="200">
-            <div class="hyper-ref-card">
-              <div class="hyper-card-glow-bg" aria-hidden="true"></div>
-              
-              <div class="hyper-card-content text-center">
-                <div class="hyper-stat-number">180+</div>
-                <h3 class="hyper-card-title">eClinical Connectors</h3>
-                <div class="hyper-step-tags justify-content-center">
-                  <span class="hyper-tag">EDC, CTMS &amp; RTSM</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3: Part 11 Validated -->
-          <div class="col-xl-3 col-lg-6 col-md-6 col-12" data-aos="fade-up" data-aos-delay="300">
-            <div class="hyper-ref-card">
-              <div class="hyper-card-glow-bg" aria-hidden="true"></div>
-              
-              <div class="hyper-card-content text-center">
-                <div class="hyper-stat-number">100%</div>
-                <h3 class="hyper-card-title">Part 11 Validated</h3>
-                <div class="hyper-step-tags justify-content-center">
-                  <span class="hyper-tag">Audit-Defensible &amp; GxP</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4: Study Team Trust -->
-          <div class="col-xl-3 col-lg-6 col-md-6 col-12" data-aos="fade-up" data-aos-delay="400">
-            <div class="hyper-ref-card">
-              <div class="hyper-card-glow-bg" aria-hidden="true"></div>
-              
-              <div class="hyper-card-content text-center">
-                <div class="hyper-stat-number">4.9/5</div>
-                <h3 class="hyper-card-title">Study Team Trust</h3>
-                <div class="hyper-step-tags justify-content-center">
-                  <span class="hyper-tag">ClinOps User Rating</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End Metrics Section -->
-
     <!-- Section 3: Our Approach (3-Pillar Minimalist Grid) -->
     <section class="why-us-section pt-60 pb-60" id="our-approach">
       <div class="container">
         <div class="sec-title text-center mb-55" data-aos="fade-up">
           <span class="metrics-pill-badge mb-3">
-            <span class="badge-dot">●</span> How We Work
+            How We Work
           </span>
           <h2 class="title" style="font-size: 2.6rem; font-weight: 800; color: #090724 !important; line-height: 1.25; letter-spacing: -0.02em;">
             Our <span class="approach-gradient-text">Approach</span>
@@ -462,22 +368,22 @@
 
                   <ul class="hyper-card-points">
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Assumption-driven planning from the synopsis</span>
                     </li>
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Automated budget generation</span>
                     </li>
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Consistent, standardised outputs across studies</span>
                     </li>
                   </ul>
                 </div>
 
                 <div class="hyper-card-footer">
-                  <span class="hyper-card-footer-label">PILLAR 01 &bull; PLANNING</span>
+                  <span class="hyper-card-footer-label">PILLAR 01 / PLANNING</span>
                 </div>
               </div>
             </div>
@@ -508,22 +414,22 @@
 
                   <ul class="hyper-card-points">
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Site list generation aligned to study requirements</span>
                     </li>
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Timeline and milestone planning</span>
                     </li>
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Structured execution plan</span>
                     </li>
                   </ul>
                 </div>
 
                 <div class="hyper-card-footer">
-                  <span class="hyper-card-footer-label">PILLAR 02 &bull; EXECUTION</span>
+                  <span class="hyper-card-footer-label">PILLAR 02 / EXECUTION</span>
                 </div>
               </div>
             </div>
@@ -556,22 +462,22 @@
 
                   <ul class="hyper-card-points">
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Pharma and biotech sponsors</span>
                     </li>
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Contract Research Organizations (CROs)</span>
                     </li>
                     <li class="hyper-card-point-item">
-                      <span class="hyper-card-check">✓</span>
+                      <span class="hyper-card-check"><i class="fa-solid fa-check"></i></span>
                       <span>Clinical operations, feasibility and finance teams</span>
                     </li>
                   </ul>
                 </div>
 
                 <div class="hyper-card-footer">
-                  <span class="hyper-card-footer-label">PILLAR 03 &bull; CLINICAL TEAMS</span>
+                  <span class="hyper-card-footer-label">PILLAR 03 / CLINICAL TEAMS</span>
                 </div>
               </div>
             </div>
@@ -582,58 +488,11 @@
     <!-- End Our Approach Section -->
 
     <!-- Section 4: Featured Product, TrialOps360 (Original Command Canvas Layout) -->
-    <!-- Clients Section (Dark Orbital Ticker Strip) -->
-    <section class="clients-section clients-orbital-strip" aria-label="Built for clinical trial teams">
-      <div class="clients-orbital-dots" aria-hidden="true"></div>
-      <div class="clients-orbital-glow" aria-hidden="true"></div>
-      <svg class="clients-orbital-arcs" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="intuivus-arc-bright" x1="25%" y1="0%" x2="85%" y2="100%">
-            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.9" />
-            <stop offset="50%" stop-color="#6332D1" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#6332D1" stop-opacity="0.05" />
-          </linearGradient>
-          <linearGradient id="intuivus-arc-soft" x1="15%" y1="0%" x2="100%" y2="90%">
-            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="#6332D1" stop-opacity="0.04" />
-          </linearGradient>
-        </defs>
-        <circle cx="960" cy="460" r="540" stroke="url(#intuivus-arc-bright)" stroke-width="2" />
-        <circle cx="1010" cy="495" r="475" stroke="url(#intuivus-arc-soft)" stroke-width="14" />
-        <circle cx="1050" cy="520" r="395" stroke="url(#intuivus-arc-soft)" stroke-width="1.5" />
-        <circle cx="1105" cy="555" r="310" stroke="url(#intuivus-arc-bright)" stroke-width="4" opacity="0.45" />
-      </svg>
-
-      <div class="clients-marquee-viewport">
-        <div class="clients-marquee-track">
-          <div class="clients-marquee-logo"><img src="images/resource/client-placeholder-1.svg" alt="Novagen Therapeutics"></div>
-          <div class="clients-marquee-logo"><img src="images/resource/client-placeholder-2.svg" alt="Axiom Global CRO"></div>
-          <div class="clients-marquee-logo"><img src="images/resource/client-placeholder-3.svg" alt="Vanguard Biopharma"></div>
-          <div class="clients-marquee-logo"><img src="images/resource/client-placeholder-4.svg" alt="Synapse Health Sciences"></div>
-          <div class="clients-marquee-logo"><img src="images/resource/client-placeholder-5.svg" alt="OmniTrial Global Network"></div>
-          <div class="clients-marquee-logo"><img src="images/resource/client-placeholder-6.svg" alt="Aegis Life Sciences"></div>
-          <!-- Duplicate track for seamless loop -->
-          <div class="clients-marquee-logo" aria-hidden="true"><img src="images/resource/client-placeholder-1.svg" alt=""></div>
-          <div class="clients-marquee-logo" aria-hidden="true"><img src="images/resource/client-placeholder-2.svg" alt=""></div>
-          <div class="clients-marquee-logo" aria-hidden="true"><img src="images/resource/client-placeholder-3.svg" alt=""></div>
-          <div class="clients-marquee-logo" aria-hidden="true"><img src="images/resource/client-placeholder-4.svg" alt=""></div>
-          <div class="clients-marquee-logo" aria-hidden="true"><img src="images/resource/client-placeholder-5.svg" alt=""></div>
-          <div class="clients-marquee-logo" aria-hidden="true"><img src="images/resource/client-placeholder-6.svg" alt=""></div>
-        </div>
-      </div>
-    </section>
-    <!-- End Clients Section -->
-
-
-
     <section class="trialops-canvas-section pt-60 pb-60" id="flagship-product">
       <div class="large-container">
         <div class="trialops-canvas-box">
           <div class="trialops-canvas-mesh bounce-x">
             <img src="images/icons/shape-40.png" alt="" loading="lazy">
-          </div>
-          <div class="trialops-canvas-shape2 bounce-y">
-            <img src="images/icons/shape-41.png" alt="" loading="lazy">
           </div>
 
           <div class="container position-relative" style="z-index: 2;">
@@ -641,7 +500,7 @@
               <div class="col-xl-6 col-lg-6 col-12" data-aos="fade-right">
                 <div class="sec-title mb-0">
                   <span class="metrics-pill-badge mb-3">
-                    <span class="badge-dot">●</span> Featured Product
+                    Featured Product
                   </span>
 
                   <h2 class="flagship-heading">Introducing <span class="d-inline-block">TrialOps360</span></h2>
@@ -731,16 +590,16 @@
     </section>
     <!-- End TrialOps360 Canvas Section -->
 
-        <!-- Section 6: Who It Is For (Target Audience Section - Redesigned Modern SaaS) -->
+        <!-- Section 5: Who It Is For (Target Audience Section - Light Theme) -->
     <section class="testimonial-section pt-60 pb-60" id="who-it-is-for">
       <div class="container">
         <div class="outer-box who-it-is-for-box">
-          <div class="sec-title text-center light mb-50" data-aos="fade-up">
+          <div class="sec-title text-center mb-50" data-aos="fade-up">
             <span class="metrics-pill-badge mb-3">
-              <span class="badge-dot">●</span> Built for Clinical Teams
+              Built for Clinical Teams
             </span>
-            <h2 class="title" style="color: #ffffff; font-weight: 800; font-size: clamp(28px, 5vw, 44px); line-height: 1.2;">Who It Is <span style="background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">For</span></h2>
-            <div class="text mx-auto mt-2" style="max-width: 650px; color: #94a3b8; font-size: 1.02rem; line-height: 1.65;">
+            <h2 class="title" style="color: #090724; font-weight: 800; font-size: clamp(28px, 5vw, 44px); line-height: 1.2;">Who It Is <span style="background: linear-gradient(135deg, #6332D1 0%, #9333EA 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">For</span></h2>
+            <div class="text mx-auto mt-2" style="max-width: 650px; color: #475569; font-size: 1.02rem; line-height: 1.65;">
               Purpose-built intelligence workflows designed for sponsors, CROs, clinops leaders, and emerging biotech innovators.
             </div>
           </div>
@@ -828,254 +687,7 @@
     </section>
     <!-- End Audience Section -->
 
-    <!-- Section 5B: Modular Outputs Carousel (Original modular-card-visual Swiper Carousel) -->
-    <section class="modular-products-section pt-60 pb-60" id="products">
-      <div class="container">
-        <div class="modular-section-header-wrap" data-aos="fade-up">
-          <div class="row align-items-end">
-            <div class="col-lg-8 col-md-8 col-12">
-              <span class="metrics-pill-badge mb-3">
-                <span class="badge-dot">●</span> TrialOps360 Outputs
-              </span>
-              <h2 class="title"
-                style="font-size: 2.4rem; font-weight: 800; color: #090724; line-height: 1.2; letter-spacing: -1px; margin-bottom: 8px;">
-                What You Get with TrialOps360
-              </h2>
-              <div class="text" style="color: #4B5563; font-size: 1.02rem; line-height: 1.65; max-width: 680px;">
-                Enter the assumptions from your protocol synopsis and receive a complete budget, site list, timeline and execution plan.
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-4 col-12 text-md-end mt-3 mt-md-0">
-              <div class="modular-carousel-controls">
-                <button class="modular-nav-btn modular-prev-btn" aria-label="Previous Slide">
-                  <i class="fa-solid fa-arrow-left"></i>
-                </button>
-                <button class="modular-nav-btn modular-next-btn" aria-label="Next Slide">
-                  <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Modular Outputs Swiper Carousel (Standard Clean Modern SaaS Slider) -->
-        <div class="swiper swiper-container modular-products-swiper">
-          <div class="swiper-wrapper" id="modular-products-container">
-            <!-- Slide 1: Study Budget -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-budget.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Budget</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-calculator"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Study Budget</a>
-                  </h3>
-                  <p class="modular-card-desc">A detailed clinical trial budget based on your assumptions.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 2: Site List -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-site.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Site List</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-hospital-user"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Site List</a>
-                  </h3>
-                  <p class="modular-card-desc">A recommended list of sites aligned to the study requirements.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 3: Study Timeline -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-feasibility.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Timeline</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-calendar-days"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Study Timeline</a>
-                  </h3>
-                  <p class="modular-card-desc">A realistic timeline covering key study milestones.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 4: Execution Plan -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-recruitment.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Execution Plan</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-list-check"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Execution Plan</a>
-                  </h3>
-                  <p class="modular-card-desc">A structured plan outlining how the study will be run.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 5: Study Budget (Loop Clone) -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-budget.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Budget</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-calculator"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Study Budget</a>
-                  </h3>
-                  <p class="modular-card-desc">A detailed clinical trial budget based on your assumptions.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 6: Site List (Loop Clone) -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-site.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Site List</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-hospital-user"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Site List</a>
-                  </h3>
-                  <p class="modular-card-desc">A recommended list of sites aligned to the study requirements.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 7: Study Timeline (Loop Clone) -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-feasibility.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Timeline</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-calendar-days"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Study Timeline</a>
-                  </h3>
-                  <p class="modular-card-desc">A realistic timeline covering key study milestones.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Slide 8: Execution Plan (Loop Clone) -->
-            <div class="swiper-slide">
-              <div class="modular-card-visual">
-                <div class="modular-card-bg" style="background-image: url('images/resource/product-bg-recruitment.jpg');"></div>
-                <div class="modular-card-overlay"></div>
-                <div class="modular-card-top">
-                  <span class="modular-cat-glass-badge">Execution Plan</span>
-                  <div class="modular-card-glass-icon">
-                    <i class="fa-solid fa-list-check"></i>
-                  </div>
-                </div>
-                <div class="modular-card-content">
-                  <h3 class="modular-card-title">
-                    <a href="trialops360.html#what-you-get">Execution Plan</a>
-                  </h3>
-                  <p class="modular-card-desc">A structured plan outlining how the study will be run.</p>
-                  <div class="modular-card-action">
-                    <a href="trialops360.html#what-you-get" class="modular-action-btn">
-                      <span>Learn more about TrialOps360</span>
-                      <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-pagination modular-swiper-pagination text-center mt-4"></div>
-        </div>
-      </div>
-    </section>
-    <!-- End Modular Section -->
-
-        <!-- Section 5: Closing Call to Action (Redesigned Enterprise Card) -->
+    <!-- Section 6: Closing Call to Action (Redesigned Enterprise Card) -->
     <section class="cta-section-layout1 pt-60 pb-60" id="cta">
       <div class="container">
         <div class="outer-box position-relative" data-aos="fade-up">
@@ -1084,7 +696,7 @@
           <div class="position-relative" style="z-index: 2;">
             <div class="sec-title text-center light mb-0">
               <span class="metrics-pill-badge mb-3">
-                <span class="badge-dot">●</span> READY TO ACCELERATE YOUR NEXT TRIAL?
+                READY TO ACCELERATE YOUR NEXT TRIAL?
               </span>
               <h2 class="title" style="font-size: clamp(28px, 4.2vw, 46px); font-weight: 800; color: #ffffff; line-height: 1.2; letter-spacing: -1px; max-width: 820px; margin: 0 auto 16px;">
                 See How TrialOps360 Powers Your Study With <span class="cta-title-gradient">Certainty</span>
@@ -1141,60 +753,14 @@
 
   <!-- Shared Partials & Dynamic Nav Loader -->
   <script src="js/footer-particles.js?v=1.0"></script>
-  <script src="js/include-partials.js?v=9.5"></script>
+  <script src="js/include-partials.js?v=10.0"></script>
 
   <!-- Motion.dev Global Animation Engine -->
   <script src="js/motion.js"></script>
-  <script src="js/motion-init.js?v=2.0"></script>
+  <script src="js/motion-init.js?v=3.1"></script>
 
   <!-- Swiper & Card Equal Heights Initializer -->
   <script>
-    let modularSwiperInstance = null;
-    function initModularProductsSwiper() {
-      if (typeof Swiper === 'undefined') return;
-      var container = document.querySelector('.modular-products-swiper');
-      if (!container) return;
-
-      if (modularSwiperInstance) {
-        modularSwiperInstance.destroy(true, true);
-        modularSwiperInstance = null;
-      }
-
-      modularSwiperInstance = new Swiper('.modular-products-swiper', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        grabCursor: true,
-        loop: true,
-        autoplay: {
-          delay: 3500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true
-        },
-        speed: 700,
-        navigation: {
-          nextEl: '.modular-next-btn',
-          prevEl: '.modular-prev-btn'
-        },
-        pagination: {
-          el: '.modular-swiper-pagination',
-          clickable: true
-        },
-        breakpoints: {
-          576: {
-            slidesPerView: 2,
-            spaceBetween: 20
-          },
-          992: {
-            slidesPerView: 3,
-            spaceBetween: 22
-          },
-          1200: {
-            slidesPerView: 4,
-            spaceBetween: 24
-          }
-        }
-      });
-    }
 
     function initTestimonialEqualHeights() {
       const swiperContainer = document.querySelector('.testimonial-swiper-h1');
@@ -1302,7 +868,6 @@
     window.refreshHeroSwiper = initHeroMainSwiper;
 
     document.addEventListener('DOMContentLoaded', function () {
-      initModularProductsSwiper();
       initTestimonialEqualHeights();
       initHeroMainSwiper();
     });
@@ -1312,152 +877,7 @@
   </script>
 
   <!-- The Lonely Pixel Style Scrollytelling Script -->
-    <!-- Partner Clleancode Style Dynamic Preloader Script -->
-  <script>
-  (function initClleanLoader() {
-    var loader = document.querySelector('[data-loader]');
-    if (!loader) return;
-
-    var docEl = document.documentElement;
-    var gap = loader.querySelector('[data-loader-gap]');
-    var countEl = loader.querySelector('[data-loader-count]');
-    var stack = loader.querySelector('[data-loader-stack]');
-    var shots = stack ? Array.from(stack.querySelectorAll('.o-loader__shot')) : [];
-
-    function completeLoader() {
-      docEl.classList.remove('has-loader', 'is-ready', 'is-filling', 'is-loaded');
-      if (loader && loader.parentNode) {
-        loader.parentNode.removeChild(loader);
-      }
-      document.dispatchEvent(new CustomEvent('loader:complete'));
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-      if (window.heroSwiperInstance) {
-        window.heroSwiperInstance.update();
-      }
-      window.dispatchEvent(new Event("resize"));
-    }
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    var currentVal = 0;
-    var isWindowLoaded = false;
-    var isCompleted = false;
-    var startTime = performance.now();
-
-    function setProgress(val) {
-      currentVal = val;
-      if (countEl) countEl.textContent = String(Math.round(val));
-      if (gap) {
-        var maxGap = Math.max(96, Math.min(0.32 * window.innerWidth, 380));
-        gap.style.setProperty('--loader-gap', (val / 100 * maxGap) + 'px');
-      }
-    }
-
-    var isFinishing = false;
-    function finishLoader() {
-      if (isFinishing || isCompleted) return;
-      isFinishing = true;
-
-      var startVal = currentVal;
-      var finishStartTime = performance.now();
-
-      function stepFinish(time) {
-        if (isCompleted) return;
-        var p = Math.min(1, (time - finishStartTime) / 360);
-        setProgress(startVal + (100 - startVal) * easeOutCubic(p));
-
-        if (p < 1) {
-          requestAnimationFrame(stepFinish);
-        } else {
-          if (isCompleted) return;
-          isCompleted = true;
-
-          var r = gap.getBoundingClientRect();
-          var scaleX = (window.innerWidth / Math.max(r.width, 1)) * 1.06;
-          var scaleY = (window.innerHeight / Math.max(r.height, 1)) * 1.06;
-
-          docEl.classList.add('is-filling');
-          setTimeout(function() {
-            gap.style.transform = 'scale(' + scaleX + ', ' + scaleY + ')';
-            setTimeout(function() {
-              docEl.classList.add('is-loaded');
-              setTimeout(completeLoader, 550);
-            }, 380);
-          }, 140);
-        }
-      }
-      requestAnimationFrame(stepFinish);
-    }
-
-    function stepProgress(time) {
-      if (isCompleted || isFinishing) return;
-      var p = Math.min(1, (time - startTime) / 850);
-      setProgress(Math.max(currentVal, 94 * easeOutCubic(p)));
-
-      if (p >= 1 && isWindowLoaded) {
-        finishLoader();
-      } else {
-        requestAnimationFrame(stepProgress);
-      }
-    }
-
-    function onWindowLoaded() {
-      isWindowLoaded = true;
-    }
-
-    setProgress(0);
-
-    function startWordPhase() {
-      requestAnimationFrame(function() {
-        requestAnimationFrame(function() {
-          docEl.classList.add('is-ready');
-        });
-      });
-      setTimeout(function() {
-        startTime = performance.now();
-        requestAnimationFrame(stepProgress);
-      }, 260);
-    }
-
-    // Phase 1: Stack Animation (images deal in staggered, then fly up out)
-    if (shots.length) {
-      shots.forEach(function(shot, idx) {
-        shot.style.zIndex = String(idx + 1);
-        setTimeout(function() {
-          shot.classList.add('is-in');
-        }, 110 * idx);
-      });
-
-      var totalInTime = 110 * (shots.length - 1) + 160;
-      setTimeout(function() {
-        shots.slice().reverse().forEach(function(shot, idx) {
-          setTimeout(function() {
-            shot.classList.add('is-out');
-          }, 40 * idx);
-        });
-
-        var totalOutTime = 40 * (shots.length - 1);
-        setTimeout(startWordPhase, totalOutTime + 450);
-      }, totalInTime);
-    } else {
-      startWordPhase();
-    }
-
-    if (document.readyState === 'complete') {
-      onWindowLoaded();
-    } else {
-      window.addEventListener('load', onWindowLoaded, { once: true });
-    }
-
-    // Safety timeout: never hang more than 5s
-    setTimeout(function() {
-      onWindowLoaded();
-      finishLoader();
-    }, 5000);
-  })();
-  </script>
+  <!-- Preloader lifecycle is orchestrated exclusively by js/motion-init.js (setupPageLoader) -->
 
   <!-- 3D Concentric Toroidal Metallic Ribbon & Authentic Eulerian Fluid Interactive Stage -->
   <script>
@@ -1468,35 +888,30 @@
       var hero = document.getElementById('hero-showcase');
       var stage = document.getElementById('hyperTorusStage');
       var ribbonCanvas = document.getElementById('hyperRibbonCanvas');
-      var dotsCanvas = document.getElementById('hyperDotsCanvas');
       var inkCanvas = document.getElementById('hyperInkCanvas');
       var spotlight = document.getElementById('hyperSpotlight');
       var ring = document.getElementById('hyperRingCursor');
 
-      if (!stage || !ribbonCanvas || !dotsCanvas || !inkCanvas || typeof THREE === 'undefined') return;
+      if (!stage || !ribbonCanvas || !inkCanvas || typeof THREE === 'undefined') return;
 
       var width = hero ? hero.clientWidth : window.innerWidth;
       var height = hero ? hero.clientHeight : window.innerHeight;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       // ==========================================
-      // 1. EULERIAN FLUID INK & DOT GRID ENGINE
+      // 1. EULERIAN FLUID INK ENGINE (LIGHT MODE)
       // ==========================================
       var cell = 18;
       var iterations = 10;
-      var dyeDecay = 0.984;
-      var velocityDamping = 0.988;
-      var dotSpacing = 28;
-      var dotColor = 'rgba(255, 255, 255, 0.16)';
-      var dotHotColor = [224, 185, 255]; // Luminous Lilac
-      var pointerForce = 0.52;
-      var pointerInk = 0.040;
+      var dyeDecay = 0.980;
+      var velocityDamping = 0.986;
+      var pointerForce = 0.50;
+      var pointerInk = 0.036;
 
       var nCtx = inkCanvas.getContext('2d');
-      var oCtx = dotsCanvas.getContext('2d');
 
       var iWidth, iHeight, uGrid, vGrid, prevU, prevV, dens, prevDens, pGrid, divGrid;
-      var imgData, dotBuf;
+      var imgData;
       var ptr = { x: -1, y: -1, px: -1, py: -1 };
 
       function fIdx(x, y) {
@@ -1546,12 +961,6 @@
         inkCanvas.width = iWidth;
         inkCanvas.height = iHeight;
         imgData = nCtx.createImageData(iWidth, iHeight);
-
-        var maxDots = Math.ceil(width / dotSpacing + 1) * Math.ceil(height / dotSpacing + 1);
-        dotBuf = new Float32Array(maxDots * 4);
-
-        dotsCanvas.width = width * dpr;
-        dotsCanvas.height = height * dpr;
       }
 
       function stepFluid() {
@@ -1629,46 +1038,6 @@
           data[pIdx + 3] = Math.min(255, Math.pow(d, 0.78) * 255 * 1.25);
         }
         nCtx.putImageData(imgData, 0, 0);
-
-        // Render dot grid
-        oCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        oCtx.clearRect(0, 0, width, height);
-
-        var spacing = dotSpacing;
-        var offsetX = (width % spacing) / 2;
-        var hotCount = 0;
-
-        oCtx.beginPath();
-        for (var y = spacing / 2; y < height; y += spacing) {
-          for (var x = offsetX; x < width; x += spacing) {
-            var gx = x / cell + 1;
-            var gy = y / cell + 1;
-            var uVel = fSample(uGrid, gx, gy);
-            var vVel = fSample(vGrid, gx, gy);
-            var dVal = fSample(dens, gx, gy);
-
-            var size = 1.4 + 2.0 * Math.min(1.0, dVal);
-            var px = x + uVel * cell * 0.85 - size / 2;
-            var py = y + vVel * cell * 0.85 - size / 2;
-
-            if (dVal > 0.05) {
-              dotBuf[hotCount++] = px;
-              dotBuf[hotCount++] = py;
-              dotBuf[hotCount++] = size;
-              dotBuf[hotCount++] = dVal;
-            } else {
-              oCtx.rect(px, py, size, size);
-            }
-          }
-        }
-        oCtx.fillStyle = dotColor;
-        oCtx.fill();
-
-        for (var h = 0; h < hotCount; h += 4) {
-          var glowAlpha = Math.min(0.98, 0.30 + 0.70 * dotBuf[h + 3]);
-          oCtx.fillStyle = 'rgba(' + dotHotColor[0] + ',' + dotHotColor[1] + ',' + dotHotColor[2] + ',' + glowAlpha + ')';
-          oCtx.fillRect(dotBuf[h], dotBuf[h + 1], dotBuf[h + 2], dotBuf[h + 2]);
-        }
       }
 
       // ==========================================

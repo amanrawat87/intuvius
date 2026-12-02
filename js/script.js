@@ -7,7 +7,7 @@ var THEMEMASCOT = {};
   /* ---------------------------------------------------------------------- */
   /* --------------------------- Start Demo Switcher  --------------------- */
   /* ---------------------------------------------------------------------- */
-  var showSwitcher = true;
+  var showSwitcher = false;
   var $body = $('body');
   var $style_switcher = $('#style-switcher');
   if( !$style_switcher.length && showSwitcher ) {
@@ -237,7 +237,7 @@ var THEMEMASCOT = {};
                 const isLast = index === sections.length - 1;
 
                 gsap.to(section, {
-                    scale: isLast ? 1 : 1, // 👈 last one stays full-size
+                    scale: isLast ? 1 : 1, // last one stays full-size
                     ease: "none",
                     scrollTrigger: {
                         trigger: section,

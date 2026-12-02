@@ -7449,8 +7449,8 @@ Section Title
 }
 
 .sec-title .h1 span {
-  font-family: var(--style-font-family);
-  font-style: italic;
+  font-family: inherit;
+  font-style: normal;
 }
 
 .sec-title .title {
@@ -7471,8 +7471,8 @@ Section Title
 }
 
 .sec-title .title span {
-  font-family: var(--style-font-family);
-  font-style: italic;
+  font-family: inherit;
+  font-style: normal;
 }
 
 .sec-title .title .style-two {
@@ -16598,8 +16598,8 @@ Section Title
 }
 
 .cta-section-layout1 .sec-title .title span {
-  font-family: var(--style-font-family) !important;
-  font-style: italic !important;
+  font-family: inherit !important;
+  font-style: normal !important;
   color: #c084fc !important;
 }
 
