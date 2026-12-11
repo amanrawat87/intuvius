@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" fill="none">
+  <defs>
+    <linearGradient id="ctaRightPlane1" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="ctaRightPlane2" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0F0B1E" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symmetrical Polygonal Architectural Facets -->
+  <polygon points="400,25 220,80 145,210 250,330 400,290" fill="url(#ctaRightPlane1)" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.5"/>
+  <polygon points="390,100 265,140 212,235 295,325 390,295" fill="url(#ctaRightPlane2)" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1.2"/>
+  <polygon points="328,160 248,185 218,243 268,297 338,271" fill="#5B21B6" opacity="0.22" stroke="#C4B5FD" stroke-opacity="0.32" stroke-width="1"/>
+  <polyline points="220,80 145,210 250,330" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="145" cy="210" r="4" fill="#A855F7" opacity="0.8"/>
+  <circle cx="220" cy="80" r="3.5" fill="#C4B5FD" opacity="0.7"/>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none">
+  <defs>
+    <clipPath id="aboutArtClip">
+      <rect width="800" height="540" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#aboutArtClip)">
+    <!-- Clean architectural paper base -->
+    <rect width="800" height="540" fill="#F8FAFC"/>
+
+    <!-- Large soft layered organic geometric forms (No text, no human silhouettes) -->
+    <circle cx="640" cy="110" r="240" fill="#EDE9FE" opacity="0.55"/>
+    <circle cx="150" cy="460" r="220" fill="#E2E8F0" opacity="0.55"/>
+    <circle cx="460" cy="300" r="190" fill="#F5F3FF"/>
+
+    <!-- Overlapping clean architectural hexagon shapes (Brand motif) -->
+    <!-- Back left hexagon -->
+    <polygon points="240,115 360,185 360,325 240,395 120,325 120,185" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <polygon points="240,148 331,201 331,309 240,362 149,309 149,201" fill="#F1F5F9"/>
+
+    <!-- Right upper tilted diamond / prism shape -->
+    <polygon points="560,72 694,150 694,306 560,384 426,306 426,150" fill="#EDE9FE" opacity="0.72" stroke="#C4B5FD" stroke-width="1.6"/>
+    <polygon points="560,114 658,171 658,285 560,342 462,285 462,171" fill="#DDD6FE" opacity="0.65"/>
+
+    <!-- Sweep ribbons / smooth vector arcs unifying left, center, and right forms -->
+    <path d="M-40 430 C 170 390, 290 120, 620 90 C 710 82, 790 110, 840 140" stroke="#7C3AED" stroke-width="2.2" opacity="0.32" stroke-linecap="round"/>
+    <path d="M-40 458 C 190 420, 320 155, 640 128 C 725 120, 795 148, 840 176" stroke="#5B21B6" stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
+    <path d="M-20 190 C 180 220, 340 410, 610 425 C 705 430, 775 398, 840 365" stroke="#94A3B8" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>
+    <path d="M-20 212 C 195 245, 360 432, 625 446 C 715 450, 780 422, 840 392" stroke="#5B21B6" stroke-width="1.4" opacity="0.28" stroke-linecap="round"/>
+
+    <!-- Center hero sculptural hexagon assembly (Slate + Royal Violet + Crisp White) -->
+    <!-- Isometric faceted outer ring -->
+    <polygon points="400,98 552,186 552,362 400,450 248,362 248,186" fill="#FFFFFF" stroke="#5B21B6" stroke-width="2.2"/>
+
+    <!-- Inner geometric facets inside primary hexagon -->
+    <polygon points="400,136 518,204 518,340 400,408 282,340 282,204" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+
+    <!-- Three sculptural isometric planes meeting at center -->
+    <polygon points="400,136 518,204 400,272 282,204" fill="#EDE9FE"/>
+    <polygon points="282,204 400,272 400,408 282,340" fill="#5B21B6" opacity="0.92"/>
+    <polygon points="518,204 518,340 400,408 400,272" fill="#0F172A"/>
+
+    <!-- Subtle internal faceted highlight lines -->
+    <line x1="400" y1="136" x2="400" y2="272" stroke="#C4B5FD" stroke-width="1.5"/>
+    <line x1="282" y1="204" x2="400" y2="272" stroke="#C4B5FD" stroke-width="1.5"/>
+    <line x1="518" y1="204" x2="400" y2="272" stroke="#7C3AED" stroke-width="1.5"/>
+    <circle cx="400" cy="272" r="7" fill="#FFFFFF"/>
+    <circle cx="400" cy="272" r="3" fill="#5B21B6"/>
+
+    <!-- Secondary floating geometric accents & Orbital ring -->
+    <circle cx="400" cy="272" r="218" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.75"/>
+
+    <!-- Accent rounded pill/prism block bottom-left (Pure abstract geometry) -->
+    <rect x="92" y="370" width="96" height="96" rx="22" transform="rotate(-14 140 418)" fill="#0F172A" opacity="0.92"/>
+    <rect x="114" y="392" width="52" height="52" rx="12" transform="rotate(-14 140 418)" fill="#5B21B6" opacity="0.85"/>
+    <circle cx="140" cy="418" r="9" fill="#EDE9FE"/>
+
+    <!-- Floating hollow ring top-right -->
+    <circle cx="654" cy="144" r="34" fill="#FFFFFF" stroke="#5B21B6" stroke-width="2.4"/>
+    <circle cx="654" cy="144" r="14" fill="#5B21B6"/>
+
+    <!-- Minimal intersection vector nodes -->
+    <circle cx="248" cy="186" r="5" fill="#FFFFFF" stroke="#5B21B6" stroke-width="2"/>
+    <circle cx="552" cy="186" r="5" fill="#FFFFFF" stroke="#5B21B6" stroke-width="2"/>
+    <circle cx="552" cy="362" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="248" cy="362" r="5" fill="#FFFFFF" stroke="#5B21B6" stroke-width="2"/>
+    <circle cx="400" cy="98" r="5.5" fill="#5B21B6"/>
+    <circle cx="400" cy="450" r="5.5" fill="#0F172A"/>
+
+    <!-- Delicate small dot cluster accent top-left -->
+    <circle cx="96" cy="108" r="4" fill="#C4B5FD"/>
+    <circle cx="116" cy="108" r="4" fill="#DDD6FE"/>
+    <circle cx="96" cy="128" r="4" fill="#DDD6FE"/>
+    <circle cx="678" cy="416" r="4.5" fill="#C4B5FD"/>
+    <circle cx="698" cy="416" r="4.5" fill="#5B21B6" opacity="0.5"/>
+    <circle cx="698" cy="436" r="4.5" fill="#CBD5E1"/>
+  </g>
+</svg>

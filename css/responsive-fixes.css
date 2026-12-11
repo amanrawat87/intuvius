@@ -18,8 +18,8 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
   transform: translateY(0) !important;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
   will-change: transform, box-shadow, border-color !important;
 }
 
@@ -77,10 +77,10 @@
   box-shadow: 0 0 15px rgba(124, 58, 237, 0.20) !important;
   transform: scale(1) !important;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.4s ease !important;
+    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s ease !important;
 }
 
 .hyper-card-icon-box svg {
@@ -214,9 +214,9 @@
   cursor: pointer !important;
   transform: scale(1) !important;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.4s ease !important;
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s ease !important;
   flex-shrink: 0 !important;
   z-index: 2 !important;
 }
@@ -5242,6 +5242,7 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
     opacity: 0;
     transform: translateY(-4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -5392,9 +5393,12 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
 
 /* 3. Ambient Levitating Float for Dashboard Frame */
 @keyframes dashboard-ambient-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-9px) rotate(0.4deg);
   }
@@ -5411,6 +5415,7 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -5424,10 +5429,13 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
 
 /* 5. CTA Aurora Breathing Glow */
 @keyframes cta-aurora-breathe {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.55;
     transform: scale(1) translate(0, 0);
   }
+
   50% {
     opacity: 0.95;
     transform: scale(1.18) translate(-18px, 10px);
@@ -5443,9 +5451,11 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -5492,6 +5502,7 @@ body:not(.home-page-tlp) .section-white .pillar-card-points li i {
   0% {
     left: -60%;
   }
+
   100% {
     left: 140%;
   }
@@ -5630,15 +5641,15 @@ body,
   filter: none !important;
 }
 
-.main-header .main-menu .navigation > li > a,
-.main-menu .navigation > li > a {
+.main-header .main-menu .navigation>li>a,
+.main-menu .navigation>li>a {
   color: #0F172A !important;
 }
 
-.main-header .main-menu .navigation > li:hover > a,
-.main-header .main-menu .navigation > li.current > a,
-.main-menu .navigation > li:hover > a,
-.main-menu .navigation > li.current > a {
+.main-header .main-menu .navigation>li:hover>a,
+.main-header .main-menu .navigation>li.current>a,
+.main-menu .navigation>li:hover>a,
+.main-menu .navigation>li.current>a {
   color: #6D28D9 !important;
 }
 
@@ -5658,9 +5669,9 @@ body,
 }
 
 /* Light Technology Dropdown Menu */
-.main-menu .navigation > li.dropdown > ul.nav-dropdown-menu,
-.main-header .main-menu .navigation > li.dropdown > ul.nav-dropdown-menu,
-.main-menu .navigation > li > ul {
+.main-menu .navigation>li.dropdown>ul.nav-dropdown-menu,
+.main-header .main-menu .navigation>li.dropdown>ul.nav-dropdown-menu,
+.main-menu .navigation>li>ul {
   background: rgba(255, 255, 255, 0.98) !important;
   border: 1px solid #E2E8F0 !important;
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 0 20px rgba(124, 58, 237, 0.06) !important;
@@ -5736,12 +5747,12 @@ body,
   border-bottom: 1px solid #F1F5F9 !important;
 }
 
-.mobile-menu .navigation li > a {
+.mobile-menu .navigation li>a {
   color: #0F172A !important;
 }
 
-.mobile-menu .navigation li:hover > a,
-.mobile-menu .navigation li.current > a {
+.mobile-menu .navigation li:hover>a,
+.mobile-menu .navigation li.current>a {
   color: #6D28D9 !important;
   background: #F8F6FF !important;
 }
@@ -5751,16 +5762,16 @@ body,
   color: #475569 !important;
 }
 
-.mobile-menu .navigation li.dropdown > ul {
+.mobile-menu .navigation li.dropdown>ul {
   background: #F8FAFC !important;
   border-top: 1px solid #E2E8F0 !important;
 }
 
-.mobile-menu .navigation li.dropdown > ul .nav-dd-title {
+.mobile-menu .navigation li.dropdown>ul .nav-dd-title {
   color: #090724 !important;
 }
 
-.mobile-menu .navigation li.dropdown > ul .nav-dd-desc {
+.mobile-menu .navigation li.dropdown>ul .nav-dd-desc {
   color: #64748B !important;
 }
 
@@ -5774,27 +5785,24 @@ body,
 .page-title-modern,
 .page-title-contact {
   background:
-    linear-gradient(
-      105deg,
+    linear-gradient(105deg,
       rgba(6, 5, 14, 0.84) 0%,
       rgba(8, 6, 18, 0.74) 55%,
-      rgba(6, 5, 14, 0.62) 100%
-    ),
+      rgba(6, 5, 14, 0.62) 100%),
     url('../images/resource/about-clinical-research.jpg') center 38% / cover no-repeat !important;
   background-color: #06050E !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
 @media (max-width: 767.98px) {
+
   .page-title,
   .page-title-modern,
   .page-title-contact {
     background:
-      linear-gradient(
-        180deg,
+      linear-gradient(180deg,
         rgba(6, 5, 14, 0.84) 0%,
-        rgba(8, 6, 18, 0.78) 100%
-      ),
+        rgba(8, 6, 18, 0.78) 100%),
       url('../images/resource/about-clinical-research.jpg') center 38% / cover no-repeat !important;
   }
 }
@@ -6212,12 +6220,1577 @@ body,
 
 @media (max-width: 767.98px) {
   .page-title-modern {
-    padding-top: 96px !important;
+    padding-top: 48px !important;
     padding-bottom: 32px !important;
   }
 }
 
-.tycoon-footer .footer-copy-row,
-.tycoon-footer .footer-copy-row span {
-  color: rgba(203, 213, 225, 0.78) !important;
+/* ==========================================================================
+   FINAL REVISED DESIGN & CONTENT ARCHITECTURE (Client Spec v13.0)
+   - Single typography family ('Inter'), zero italics, defined scale
+   - No photographs of people, no futuristic AI stock, no grid-line textures
+   - No pill-shaped tags/badges, no numeric claims/metrics, no gradient text
+   - Direct header & light 3D ribbon hero load immediately after preloader
+   ========================================================================== */
+
+:root {
+  --intuvius-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --intuvius-ink: #0F172A;
+  --intuvius-body: #475569;
+  --intuvius-muted: #64748B;
+  --intuvius-surface: #FFFFFF;
+  --intuvius-subtle: #F8FAFC;
+  --intuvius-border: #E2E8F0;
+  --intuvius-accent: #5B21B6;
+  --intuvius-accent-hover: #4C1D95;
+  --intuvius-accent-soft: #F5F3FF;
+}
+
+/* 1. Consistent Typography Across Entire Website (Preserve FontAwesome/Flaticon Icons!) */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+li,
+label,
+input,
+textarea,
+select,
+button,
+strong,
+b,
+small,
+em,
+blockquote,
+span:not([class*="fa"]):not([class*="flaticon"]),
+div,
+.title,
+.btn-title,
+.btn-text,
+.main-menu .navigation>li>a,
+.mega-menu-heading,
+.mega-menu-title,
+.mega-menu-desc,
+.hyper-title,
+.hyper-desc,
+.hyper-card-title,
+.hyper-card-desc,
+.flagship-heading,
+.flagship-tagline,
+.flagship-description,
+.page-modern-title,
+.audience-card-title,
+.audience-tier-title,
+.compact-mv-title,
+.compact-mv-desc,
+.compact-value-title,
+.compact-value-desc,
+.pillar-card-title,
+.pillar-card-thesis,
+.pillar-card-points li span {
+  font-family: var(--intuvius-font) !important;
+  font-style: normal !important;
+}
+
+body {
+  background-color: #FFFFFF !important;
+  color: var(--intuvius-ink) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+
+html body .page-wrapper {
+  overflow-x: clip !important;
+}
+
+html body h1,
+html body .page-modern-title,
+html body .hyper-title {
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+html body .sec-title .title,
+html body .flagship-heading,
+html body h2.title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--intuvius-ink) !important;
+}
+
+html body h3,
+html body h4,
+html body .hyper-card-title,
+html body .modular-card-title,
+html body .audience-tier-title {
+  font-size: 1.2rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+html body p,
+html body .text p,
+html body .hyper-desc,
+html body .flagship-description {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+
+/* 2. Remove All Arbitrary Gradients on Text */
+html body .gradient-text,
+html body .text-gradient,
+html body .approach-gradient-text,
+html body .cta-title-gradient,
+html body .page-modern-title .gradient-text,
+html body .hero-main-heading .gradient-text,
+html body .hyper-title span,
+html body [style*="-webkit-background-clip"] {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: inherit !important;
+}
+
+html body .hyper-title .hyper-accent {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: var(--intuvius-accent) !important;
+  color: var(--intuvius-accent) !important;
+}
+
+html body .page-modern-title .gradient-text {
+  color: var(--intuvius-accent) !important;
+  -webkit-text-fill-color: var(--intuvius-accent) !important;
+}
+
+/* 3. Remove All Pill-Shaped Tags / Badges / Numeric Claims & Marquees */
+html body .metrics-pill-badge,
+html body .sub-title,
+html body .audience-card-badge,
+html body .audience-card-tag,
+html body .hyper-card-badge-pill,
+html body .hyper-card-watermark,
+html body .hyper-card-footer,
+html body .compact-value-num,
+html body .step-badge-num,
+html body .modular-cat-glass-badge,
+html body .scs-portal-marquee,
+html body .hyper-badge-pill,
+html body .flagship-metrics-band,
+html body .flagship-metric-pod,
+html body .modular-card-step,
+html body .hyper-cursor-spotlight,
+html body .hyper-ring-cursor,
+html body .badge.rounded-pill {
+  display: none !important;
+}
+
+/* Clean Rectangular Rounded Buttons (No Pill Shapes / No AI Glow Shadows) */
+html body .main-header .header-btn-outline,
+html body .main-header .header-btn-primary,
+html body .header-btn-outline,
+html body .header-btn-primary,
+html body .header-btn-main,
+html body .theme-btn,
+html body .btn-style-one,
+html body .btn-style-two,
+html body .btn-style-three,
+html body .hyper-btn-primary,
+html body .hyper-btn-secondary,
+html body .trialops-primary-btn,
+html body .trialops-ghost-btn,
+html body .cta-action-btn-primary,
+html body .cta-action-btn-secondary,
+html body .cta-glass-btn,
+html body .modular-action-btn {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+html body .btn-sq {
+  display: none !important;
+}
+
+html body .header-btn-primary,
+html body .main-header .header-btn-primary,
+html body .header-btn-main,
+html body .hyper-btn-primary,
+html body .trialops-primary-btn,
+html body .cta-action-btn-primary,
+html body .modular-action-btn {
+  background: var(--intuvius-accent) !important;
+  border: 1px solid var(--intuvius-accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html body .header-btn-primary:hover,
+html body .main-header .header-btn-primary:hover,
+html body .header-btn-main:hover,
+html body .hyper-btn-primary:hover,
+html body .trialops-primary-btn:hover,
+html body .cta-action-btn-primary:hover,
+html body .modular-action-btn:hover {
+  background: var(--intuvius-accent-hover) !important;
+  border-color: var(--intuvius-accent-hover) !important;
+  color: #FFFFFF !important;
+}
+
+html body .header-btn-outline,
+html body .main-header .header-btn-outline,
+html body .trialops-ghost-btn,
+html body .cta-action-btn-secondary,
+html body .hyper-btn-secondary {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: var(--intuvius-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body .header-btn-outline:hover,
+html body .main-header .header-btn-outline:hover,
+html body .trialops-ghost-btn:hover,
+html body .cta-action-btn-secondary:hover,
+html body .hyper-btn-secondary:hover {
+  background: #F8FAFC !important;
+  border-color: #94A3B8 !important;
+  color: var(--intuvius-ink) !important;
+}
+
+/* 4. Header Always Immediately Visible (Direct Page Load Right After Loader) */
+html body #site-header,
+html body.home-page-tlp #site-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 999 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid var(--intuvius-border) !important;
+}
+
+/* 5. Direct Dark Theme #hero-showcase 3D Ribbon Slider (Matching Requested Dark Showcase) */
+html body #hero-showcase.hyper-hero-section,
+html body .hyper-hero-section {
+  position: relative !important;
+  background: radial-gradient(ellipse at 65% 45%, #120926 0%, #070512 52%, #050508 100%) !important;
+  height: calc(100vh - 76px) !important;
+  min-height: 540px !important;
+  max-height: 800px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+}
+
+html body #hero-showcase .hyper-slide-item {
+  align-items: center !important;
+  padding-top: 40px !important;
+  padding-bottom: 72px !important;
+}
+
+html body #hero-showcase .hyper-title {
+  color: #FFFFFF !important;
+  font-size: clamp(2.25rem, 3.8vw, 3.45rem) !important;
+  line-height: 1.12 !important;
+  text-shadow: none !important;
+}
+
+html body #hero-showcase .hyper-title .hyper-accent {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #A855F7 !important;
+  color: #A855F7 !important;
+}
+
+html body #hero-showcase .hyper-desc {
+  color: #CBD5E1 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+html body #hero-showcase .hyper-btn-primary {
+  background: #7C3AED !important;
+  border: 1px solid #8B5CF6 !important;
+  color: #FFFFFF !important;
+}
+
+html body #hero-showcase .hyper-btn-primary:hover {
+  background: #6D28D9 !important;
+  border-color: #7C3AED !important;
+  color: #FFFFFF !important;
+}
+
+html body #hero-showcase .hyper-btn-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+html body #hero-showcase .hyper-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #FFFFFF !important;
+}
+
+html body #hero-showcase .hyper-ink-canvas {
+  opacity: 0.72 !important;
+  mix-blend-mode: screen !important;
+  filter: blur(14px) !important;
+}
+
+html body #hero-showcase .hyper-three-canvas {
+  opacity: 1 !important;
+}
+
+html body #hero-showcase .hyper-nav-btn {
+  background: rgba(15, 12, 30, 0.72) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+html body #hero-showcase .hyper-nav-btn:hover {
+  background: rgba(124, 58, 237, 0.5) !important;
+  color: #FFFFFF !important;
+  border-color: #A855F7 !important;
+}
+
+html body #hero-showcase .hyper-swiper-pagination .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.26) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+
+html body #hero-showcase .hyper-swiper-pagination .swiper-pagination-bullet-active {
+  background: #7C3AED !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 991.98px) {
+  html body #hero-showcase.hyper-hero-section {
+    height: auto !important;
+    min-height: 500px !important;
+    max-height: none !important;
+  }
+
+  html body #hero-showcase .hyper-slide-item {
+    padding-top: 56px !important;
+    padding-bottom: 84px !important;
+  }
+}
+
+/* 6. Remove ALL Grid-Line Backgrounds & Radial AI Glows Across Every Section */
+html body section,
+html body .section-white,
+html body .about-section,
+html body .about-section#about,
+html body section#about,
+html body #about,
+html body .why-us-section,
+html body .why-us-section#our-approach,
+html body .why-us-section.section-white,
+html body #our-approach,
+html body #the-challenge,
+html body #the-challenge.section-white,
+html body #flagship-product,
+html body #who-it-is-for,
+html body #who-it-is-for.testimonial-section,
+html body .trialops-canvas-section,
+html body .trialops-challenges-section,
+html body .modular-products-section,
+html body .modern-faq-section,
+html body .mission-vision-section,
+html body .journey-team-section,
+html body #main-site-footer,
+html body .tycoon-footer {
+  background-image: none !important;
+}
+
+html body .why-us-section::before,
+html body .why-us-section::after,
+html body #our-approach::before,
+html body #our-approach::after,
+html body #about::before,
+html body #flagship-product::before,
+html body #flagship-product::after,
+html body #who-it-is-for::before,
+html body #who-it-is-for::after,
+html body .trialops-canvas-section::before,
+html body .modular-products-section::before,
+html body .tycoon-footer::before,
+html body footer#main-site-footer::before,
+html body .page-title-modern::before,
+html body .hyper-card-glow-bg,
+html body .hyper-card-glow-bg-bottom,
+html body .trialops-visual-glow {
+  display: none !important;
+  background-image: none !important;
+}
+
+html body .about-section#about,
+html body #about {
+  background-color: #FFFFFF !important;
+  padding-top: 64px !important;
+  padding-bottom: 64px !important;
+}
+
+/* 7. Split Contrasting Light/Dark Our Approach Cards (#our-approach) */
+html body #our-approach,
+html body .why-us-section#our-approach {
+  background-color: var(--intuvius-subtle) !important;
+  border-top: 1px solid var(--intuvius-border) !important;
+  border-bottom: 1px solid var(--intuvius-border) !important;
+}
+
+html body #our-approach .sec-title .title {
+  color: var(--intuvius-ink) !important;
+}
+
+html body .approach-split-grid {
+  max-width: 880px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html body .approach-split-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  padding: 30px 30px 26px !important;
+  min-height: 486px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .approach-split-card:hover {
+  transform: translateY(-2px) !important;
+}
+
+html body .approach-split-card--light {
+  background: #FFFFFF !important;
+  border: 1px solid var(--intuvius-border) !important;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+html body .approach-split-card--light:hover {
+  border-color: rgba(91, 33, 182, 0.35) !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+html body .approach-split-card--dark {
+  background: #0B0914 !important;
+  border: 1px solid #241E38 !important;
+  box-shadow: 0 10px 28px rgba(7, 5, 18, 0.18) !important;
+}
+
+html body .approach-split-card--dark:hover {
+  border-color: rgba(168, 85, 247, 0.48) !important;
+  box-shadow: 0 16px 36px rgba(7, 5, 18, 0.25) !important;
+}
+
+html body .approach-split-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 22px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body .approach-split-kicker {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+html body .approach-split-card--light .approach-split-kicker {
+  color: #64748B !important;
+}
+
+html body .approach-split-card--dark .approach-split-kicker {
+  color: #94A3B8 !important;
+}
+
+html body .approach-split-dot {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 2px !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+html body .approach-split-card--light .approach-split-dot {
+  background: #5B21B6 !important;
+}
+
+html body .approach-split-card--dark .approach-split-dot {
+  background: #8B5CF6 !important;
+}
+
+html body .approach-split-body {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 100% !important;
+}
+
+html body .approach-split-title {
+  font-size: clamp(1.65rem, 2.3vw, 2.05rem) !important;
+  line-height: 1.12 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 14px !important;
+}
+
+html body .approach-split-card--light .approach-split-title {
+  color: #0F172A !important;
+}
+
+html body .approach-split-card--light .approach-split-title span {
+  color: #5B21B6 !important;
+}
+
+html body .approach-split-card--dark .approach-split-title {
+  color: #FFFFFF !important;
+}
+
+html body .approach-split-card--dark .approach-split-title span {
+  color: #A855F7 !important;
+}
+
+html body .approach-split-desc {
+  font-size: 0.96rem !important;
+  line-height: 1.55 !important;
+  margin-bottom: 18px !important;
+}
+
+html body .approach-split-card--light .approach-split-desc {
+  color: #475569 !important;
+}
+
+html body .approach-split-card--dark .approach-split-desc {
+  color: #CBD5E1 !important;
+}
+
+html body .approach-split-points {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+html body .approach-split-points li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.45 !important;
+}
+
+html body .approach-split-card--light .approach-split-points li {
+  color: #334155 !important;
+}
+
+html body .approach-split-card--dark .approach-split-points li {
+  color: #E2E8F0 !important;
+}
+
+html body .approach-split-check {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.68rem !important;
+  margin-top: 2px !important;
+  flex-shrink: 0 !important;
+}
+
+html body .approach-split-card--light .approach-split-check {
+  background: #F5F3FF !important;
+  color: #5B21B6 !important;
+}
+
+html body .approach-split-card--dark .approach-split-check {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #C4B5FD !important;
+}
+
+html body .approach-split-footer {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: auto !important;
+  padding-top: 164px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+html body .approach-split-art {
+  position: absolute !important;
+  right: 20px !important;
+  bottom: 16px !important;
+  width: 162px !important;
+  height: 162px !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+html body .approach-split-art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+@media (max-width: 767.98px) {
+  html body .approach-split-card {
+    padding: 26px 24px 24px !important;
+    min-height: 0 !important;
+  }
+
+  html body .approach-split-footer {
+    padding-top: 16px !important;
+  }
+
+  html body .approach-split-body {
+    max-width: 100% !important;
+  }
+
+  html body .approach-split-art {
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    align-self: flex-end !important;
+    width: 140px !important;
+    height: 140px !important;
+    margin-top: 16px !important;
+  }
+}
+
+html body .hyper-ref-card,
+html body .approach-clean-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--intuvius-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+  padding: 28px !important;
+  transform: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .hyper-ref-card:hover,
+html body .approach-clean-card:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(91, 33, 182, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  transform: translateY(-2px) !important;
+}
+
+html body .hyper-ref-card .hyper-card-icon-box,
+html body .approach-clean-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  background: var(--intuvius-accent-soft) !important;
+  border: 1px solid rgba(91, 33, 182, 0.15) !important;
+  color: var(--intuvius-accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+
+/* 8. Two-Level Who It Is Made For Section (#who-it-is-for) */
+html body #who-it-is-for {
+  background-color: var(--intuvius-subtle) !important;
+  border-top: 1px solid var(--intuvius-border) !important;
+  border-bottom: 1px solid var(--intuvius-border) !important;
+}
+
+html body .audience-tier-group {
+  margin-bottom: 36px;
+}
+
+html body .audience-tier-group:last-child {
+  margin-bottom: 0;
+}
+
+html body .audience-tier-heading {
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--intuvius-accent) !important;
+  margin-bottom: 16px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid var(--intuvius-border) !important;
+}
+
+html body .audience-tier-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--intuvius-border) !important;
+  border-radius: 16px !important;
+  padding: 26px 26px 22px !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .audience-tier-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(91, 33, 182, 0.35) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07) !important;
+}
+
+html body .audience-tier-card--light {
+  background: #FFFFFF !important;
+  min-height: 290px !important;
+}
+
+html body .audience-tier-card--dark {
+  background: #0B0914 !important;
+  border-color: #241E38 !important;
+  min-height: 290px !important;
+  box-shadow: 0 10px 28px rgba(7, 5, 18, 0.16) !important;
+}
+
+html body .audience-tier-card--dark:hover {
+  border-color: rgba(168, 85, 247, 0.48) !important;
+  box-shadow: 0 16px 34px rgba(7, 5, 18, 0.24) !important;
+}
+
+html body .audience-tier-card--team {
+  background: #FFFFFF !important;
+  min-height: 310px !important;
+}
+
+html body .audience-card-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 16px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body .audience-card-kicker {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+  color: #64748B !important;
+}
+
+html body .audience-tier-card--dark .audience-card-kicker {
+  color: #94A3B8 !important;
+}
+
+html body .audience-card-dot {
+  display: none !important;
+}
+
+html body .audience-tier-card--dark .audience-card-dot {
+  background: #8B5CF6 !important;
+}
+
+html body .audience-card-body {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body .audience-tier-card .audience-tier-title {
+  color: var(--intuvius-ink) !important;
+  font-size: 1.12rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+}
+
+html body .audience-tier-card--dark .audience-tier-title {
+  color: #FFFFFF !important;
+}
+
+html body .audience-tier-card .audience-tier-desc {
+  color: var(--intuvius-body) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.55 !important;
+  margin-bottom: 0 !important;
+}
+
+html body .audience-tier-card--dark .audience-tier-desc {
+  color: #CBD5E1 !important;
+}
+
+html body .audience-card-footer {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: auto !important;
+  padding-top: 126px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html body .audience-tier-card--team .audience-card-footer {
+  padding-top: 108px !important;
+}
+
+html body .audience-card-art {
+  position: absolute !important;
+  right: 16px !important;
+  bottom: 12px !important;
+  width: 144px !important;
+  height: 144px !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+html body .audience-card-art--sm {
+  width: 112px !important;
+  height: 112px !important;
+  right: 14px !important;
+  bottom: 10px !important;
+}
+
+html body .audience-card-art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* 9. Dark Obsidian Page Title Banners with 3D Abstract Shapes (.page-title-modern) */
+html body .page-title,
+html body .page-title-modern,
+html body .page-title-contact {
+  background:
+    linear-gradient(90deg, rgba(9, 7, 20, 0.94) 0%, rgba(9, 7, 20, 0.6) 44%, rgba(9, 7, 20, 0) 68%),
+    url('../images/vectors/page-header-dark-shapes.png') right center / auto 100% no-repeat !important;
+  background-color: #090714 !important;
+  border-bottom: 1px solid #241E38 !important;
+  padding-top: 56px !important;
+  padding-bottom: 48px !important;
+}
+
+@media (max-width: 767.98px) {
+
+  html body .page-title,
+  html body .page-title-modern,
+  html body .page-title-contact {
+    padding-top: 40px !important;
+    padding-bottom: 32px !important;
+  }
+}
+
+html body .page-modern-title,
+html body .page-title .title,
+html body .page-title-contact .page-modern-title {
+  color: #FFFFFF !important;
+  font-size: clamp(2rem, 3.6vw, 2.85rem) !important;
+  line-height: 1.15 !important;
+  text-shadow: none !important;
+}
+
+html body .page-modern-subtitle,
+html body .page-title .text {
+  color: #CBD5E1 !important;
+  text-shadow: none !important;
+}
+
+html body .page-modern-breadcrumb li,
+html body .page-breadcrumb li,
+html body .page-modern-breadcrumb li a,
+html body .page-breadcrumb li a,
+html body .page-modern-breadcrumb li span {
+  color: #94A3B8 !important;
+}
+
+html body .page-modern-breadcrumb .active,
+html body .page-modern-breadcrumb li.active,
+html body .page-breadcrumb .active,
+html body .page-breadcrumb li:last-child {
+  color: #C4B5FD !important;
+  font-weight: 600 !important;
+}
+
+/* 10. Clean TrialOps360 Outputs & Challenges & Light CTA Cards */
+html body .trialops-canvas-section {
+  background-color: #FFFFFF !important;
+}
+
+html body .trialops-canvas-section .flagship-heading {
+  color: var(--intuvius-ink) !important;
+}
+
+html body .trialops-canvas-section .flagship-tagline {
+  color: var(--intuvius-accent) !important;
+  font-weight: 600 !important;
+}
+
+html body .trialops-canvas-section .flagship-description {
+  color: var(--intuvius-body) !important;
+}
+
+html body .challenge-clean-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--intuvius-border) !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  height: 100% !important;
+}
+
+html body .challenge-clean-card h3 {
+  color: var(--intuvius-ink) !important;
+  margin-bottom: 8px !important;
+}
+
+html body .challenge-clean-card p {
+  color: var(--intuvius-body) !important;
+  font-size: 0.95rem !important;
+  margin-bottom: 0 !important;
+}
+
+html body .section-white .modular-card-visual,
+html body .modular-products-section .modular-card-visual {
+  background: #FFFFFF !important;
+  border: 1px solid var(--intuvius-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  padding: 24px !important;
+  transform: none !important;
+}
+
+html body .section-white .modular-card-visual .modular-card-title,
+html body .section-white .modular-card-visual .modular-card-title span,
+html body .modular-products-section .modular-card-title,
+html body .modular-products-section .modular-card-title span {
+  color: var(--intuvius-ink) !important;
+  -webkit-text-fill-color: var(--intuvius-ink) !important;
+  text-shadow: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+html body .section-white .modular-card-visual .modular-card-desc,
+html body .modular-products-section .modular-card-desc {
+  color: var(--intuvius-body) !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-height: none !important;
+  height: auto !important;
+  margin-top: 0 !important;
+}
+
+html body .section-white .modular-card-visual .modular-card-glass-icon,
+html body .modular-products-section .modular-card-glass-icon {
+  background: var(--intuvius-accent-soft) !important;
+  color: var(--intuvius-accent) !important;
+  border: 1px solid rgba(91, 33, 182, 0.14) !important;
+}
+
+/* Dark Architectural CTA Section Override (With Symmetrical Sculpted Fin Abstract Shapes) */
+html body .cta-section-layout1 {
+  background: #FFFFFF !important;
+}
+
+html body .cta-section-layout1 .outer-box,
+html body .trialops-redesigned-cta-box {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: #090714 !important;
+  background-image: none !important;
+  border: 1px solid #241E38 !important;
+  border-radius: 18px !important;
+  padding: clamp(52px, 6vw, 80px) 28px !important;
+  box-shadow: 0 18px 42px rgba(7, 5, 18, 0.16) !important;
+}
+
+html body .cta-section-layout1 .outer-box::before,
+html body .trialops-redesigned-cta-box::before,
+html body .cta-section-layout1 .outer-box::after,
+html body .trialops-redesigned-cta-box::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 280px !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  opacity: 0.78 !important;
+}
+
+html body .cta-section-layout1 .outer-box::before,
+html body .trialops-redesigned-cta-box::before {
+  left: -8px !important;
+  background: url('../images/vectors/cta-shape-left.png') left center / auto 102% no-repeat !important;
+  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 0% 50%, #000000 35%, transparent 94%) !important;
+  mask-image: radial-gradient(ellipse 92% 85% at 0% 50%, #000000 35%, transparent 94%) !important;
+}
+
+html body .cta-section-layout1 .outer-box::after,
+html body .trialops-redesigned-cta-box::after {
+  right: -8px !important;
+  background: url('../images/vectors/cta-shape-right.png') right center / auto 102% no-repeat !important;
+  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 100% 50%, #000000 35%, transparent 94%) !important;
+  mask-image: radial-gradient(ellipse 92% 85% at 100% 50%, #000000 35%, transparent 94%) !important;
+}
+
+html body .cta-section-layout1 .outer-box>*,
+html body .trialops-redesigned-cta-box>* {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body .cta-section-layout1 .outer-box .sec-title .title,
+html body .cta-section-layout1 .outer-box .title,
+html body .cta-section-layout1 .outer-box h2,
+html body .trialops-redesigned-cta-box h2 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem) !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+}
+
+html body .cta-section-layout1 .outer-box .sec-title .text,
+html body .cta-section-layout1 .outer-box .text,
+html body .cta-section-layout1 .outer-box p,
+html body .trialops-redesigned-cta-box p {
+  color: #CBD5E1 !important;
+}
+
+html body .cta-section-layout1 .outer-box .cta-action-btn-primary {
+  background: #7C3AED !important;
+  border: 1px solid #8B5CF6 !important;
+  color: #FFFFFF !important;
+}
+
+html body .cta-section-layout1 .outer-box .cta-action-btn-primary:hover {
+  background: #6D28D9 !important;
+  border-color: #7C3AED !important;
+}
+
+html body .cta-section-layout1 .outer-box .cta-action-btn-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+html body .cta-section-layout1 .outer-box .cta-action-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 767.98px) {
+
+  html body .cta-section-layout1 .outer-box,
+  html body .trialops-redesigned-cta-box {
+    padding: 44px 18px !important;
+  }
+
+  html body .cta-section-layout1 .outer-box::before,
+  html body .trialops-redesigned-cta-box::before,
+  html body .cta-section-layout1 .outer-box::after,
+  html body .trialops-redesigned-cta-box::after {
+    width: 190px !important;
+    opacity: 0.28 !important;
+  }
+
+  html body .cta-section-layout1 .outer-box::before,
+  html body .trialops-redesigned-cta-box::before {
+    left: -52px !important;
+  }
+
+  html body .cta-section-layout1 .outer-box::after,
+  html body .trialops-redesigned-cta-box::after {
+    right: -52px !important;
+  }
+
+  html body .cta-section-layout1 .outer-box .cta-action-btn-primary,
+  html body .cta-section-layout1 .outer-box .cta-action-btn-secondary {
+    padding: 12px 16px !important;
+    font-size: 0.86rem !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Clean Solid Slate Footer & Contact Dark Info Card (No Grid Lines / Glows) */
+html body .tycoon-footer,
+html body #main-site-footer {
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-top: 1px solid #1E293B !important;
+}
+
+html body .tycoon-footer .footer-copy-row,
+html body .tycoon-footer .footer-copy-row span {
+  color: rgba(203, 213, 225, 0.8) !important;
+}
+
+html body .contact-details-dark-card {
+  background: #0F172A !important;
+  background-image: none !important;
+  border: 1px solid #1E293B !important;
+  box-shadow: none !important;
+}
+
+/* 11. Light Two-Column FAQ Section (.modern-faq-dark-section) */
+html body .modern-faq-dark-section {
+  background: #FFFFFF !important;
+  border-top: 1px solid var(--intuvius-border) !important;
+  border-bottom: 1px solid var(--intuvius-border) !important;
+}
+
+html body .faq-dark-title {
+  color: var(--intuvius-ink) !important;
+  font-size: clamp(2rem, 3.6vw, 2.85rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em !important;
+  margin-bottom: 16px !important;
+}
+
+html body .faq-dark-subtitle {
+  color: var(--intuvius-body) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.6 !important;
+  max-width: 390px !important;
+  margin-bottom: 0 !important;
+}
+
+html body .modern-faq-dark-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--intuvius-border) !important;
+  border-radius: 16px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .modern-faq-dark-card:hover,
+html body .modern-faq-dark-card.is-open {
+  border-color: rgba(91, 33, 182, 0.35) !important;
+  background: #F8FAFC !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+html body .modern-faq-dark-card .modern-faq-trigger {
+  color: var(--intuvius-ink) !important;
+  font-size: 1.04rem !important;
+  font-weight: 600 !important;
+  gap: 16px !important;
+  padding: 0 !important;
+}
+
+html body .modern-faq-dark-card .modern-faq-collapse {
+  color: var(--intuvius-body) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.6 !important;
+  padding: 12px 48px 0 0 !important;
+}
+
+html body .modern-faq-dark-card:not(.is-open) .modern-faq-collapse {
+  display: none !important;
+}
+
+html body .modern-faq-dark-card.is-open .modern-faq-collapse {
+  display: block !important;
+  max-height: none !important;
+  opacity: 1 !important;
+}
+
+html body .faq-plus-circle {
+  position: relative !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #9333EA 0%, #6D28D9 100%) !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.32) !important;
+}
+
+html body .faq-plus-circle::before,
+html body .faq-plus-circle::after {
+  content: "" !important;
+  position: absolute !important;
+  background: #FFFFFF !important;
+  border-radius: 2px !important;
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+html body .faq-plus-circle::before {
+  width: 14px !important;
+  height: 2px !important;
+}
+
+html body .faq-plus-circle::after {
+  width: 2px !important;
+  height: 14px !important;
+}
+
+html body .modern-faq-dark-card.is-open .faq-plus-circle::after {
+  transform: rotate(90deg) !important;
+  opacity: 0 !important;
+}
+
+/* 12. Mission, Vision & Values Soft Lavender & Violet Editorial Cards */
+html body #mission-vision-values .compact-mv-card {
+  border-radius: 16px !important;
+  padding: 30px 28px !important;
+  border: 1px solid rgba(109, 40, 217, 0.14) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04) !important;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F3E8FF 68%, #DDD6FE 100%) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body #mission-vision-values .compact-mv-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 32px rgba(91, 33, 182, 0.1) !important;
+}
+
+html body #mission-vision-values .compact-mv-title {
+  color: #4C1D95 !important;
+  font-weight: 700 !important;
+}
+
+html body #mission-vision-values .compact-mv-desc {
+  color: #334155 !important;
+}
+
+html body #mission-vision-values .row > div:nth-child(2) .compact-mv-card {
+  background: linear-gradient(145deg, #7C3AED 0%, #5B21B6 100%) !important;
+  border-color: #6D28D9 !important;
+}
+
+html body #mission-vision-values .row > div:nth-child(2) .compact-mv-icon {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html body #mission-vision-values .row > div:nth-child(2) .compact-mv-title {
+  color: #FFFFFF !important;
+}
+
+html body #mission-vision-values .row > div:nth-child(2) .compact-mv-desc {
+  color: #EDE9FE !important;
+}
+
+html body #mission-vision-values .compact-value-card {
+  border-radius: 16px !important;
+  padding: 26px 22px !important;
+  border: 1px solid rgba(109, 40, 217, 0.14) !important;
+  background: linear-gradient(180deg, #EDE9FE 0%, #F8FAFC 52%, #FFFFFF 100%) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body #mission-vision-values .compact-value-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 26px rgba(91, 33, 182, 0.08) !important;
+}
+
+html body #mission-vision-values .compact-value-title {
+  color: #4C1D95 !important;
+  font-weight: 700 !important;
+}
+
+html body #mission-vision-values .compact-value-desc {
+  color: #334155 !important;
+}
+
+/* 13. Bento Grid for Mission, Vision & Values (.mv-bento-grid) */
+html body .mv-bento-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+html body .mv-bento-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  padding: 28px 26px !important;
+  min-height: 250px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border: 1px solid var(--intuvius-border) !important;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .mv-bento-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08) !important;
+}
+
+html body .mv-bento-wide {
+  grid-column: span 2 !important;
+}
+
+html body .mv-bento--lavender {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 55%, #DDD6FE 100%) !important;
+  border-color: rgba(109, 40, 217, 0.14) !important;
+}
+
+html body .mv-bento--light {
+  background: #FFFFFF !important;
+}
+
+html body .mv-bento--violet {
+  background: linear-gradient(155deg, #7C3AED 0%, #5B21B6 100%) !important;
+  border-color: #6D28D9 !important;
+}
+
+html body .mv-bento--dark {
+  background: #0B0914 !important;
+  border-color: #241E38 !important;
+}
+
+html body .mv-bento-content {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body .mv-bento-wide .mv-bento-content {
+  max-width: 62% !important;
+}
+
+html body .mv-bento-kicker {
+  display: block !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #64748B !important;
+  margin-bottom: 10px !important;
+}
+
+html body .mv-bento--violet .mv-bento-kicker {
+  color: #DDD6FE !important;
+}
+
+html body .mv-bento--dark .mv-bento-kicker {
+  color: #94A3B8 !important;
+}
+
+html body .mv-bento-title {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--intuvius-ink) !important;
+  margin-bottom: 10px !important;
+}
+
+html body .mv-bento--violet .mv-bento-title,
+html body .mv-bento--dark .mv-bento-title {
+  color: #FFFFFF !important;
+}
+
+html body .mv-bento-desc {
+  font-size: 0.93rem !important;
+  line-height: 1.55 !important;
+  color: var(--intuvius-body) !important;
+  margin-bottom: 0 !important;
+}
+
+html body .mv-bento--violet .mv-bento-desc {
+  color: #EDE9FE !important;
+}
+
+html body .mv-bento--dark .mv-bento-desc {
+  color: #CBD5E1 !important;
+}
+
+html body .mv-bento-art {
+  position: absolute !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  width: 136px !important;
+  height: 136px !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+html body .mv-bento-art--sm {
+  width: 104px !important;
+  height: 104px !important;
+  right: 14px !important;
+  bottom: 10px !important;
+}
+
+html body .mv-bento-art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+@media (max-width: 991.98px) {
+  html body .mv-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html body .mv-bento-grid {
+    grid-template-columns: 1fr !important;
+  }
+  html body .mv-bento-wide {
+    grid-column: span 1 !important;
+  }
+  html body .mv-bento-wide .mv-bento-content {
+    max-width: 100% !important;
+  }
+}
+
+html body .approach-split-card--dark .approach-split-points li strong {
+  color: #FFFFFF !important;
+}
+
+/* 14. Our Journey & Team Dark Obsidian Cards with Violet Highlights */
+html body .journey-split-editorial {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+html body .journey-split-col,
+html body .journey-split-col--right {
+  background: #0B0914 !important;
+  border: 1px solid #241E38 !important;
+  border-top: 3px solid #7C3AED !important;
+  border-radius: 18px !important;
+  padding: 34px 32px !important;
+  box-shadow: 0 12px 32px rgba(7, 5, 18, 0.16) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+html body .journey-split-col:hover,
+html body .journey-split-col--right:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(168, 85, 247, 0.48) !important;
+}
+
+html body .journey-split-kicker {
+  display: inline-block !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #A855F7 !important;
+  margin-bottom: 10px !important;
+}
+
+html body .journey-split-title {
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin-bottom: 12px !important;
+}
+
+html body .journey-split-lead {
+  font-size: 0.96rem !important;
+  line-height: 1.6 !important;
+  color: #CBD5E1 !important;
+  margin-bottom: 24px !important;
+}
+
+html body .journey-split-list {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html body .journey-split-item {
+  padding: 14px 0 !important;
+  border-top: 1px solid #1E1B2E !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+html body .journey-split-item strong {
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+
+html body .journey-split-item span {
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+  color: #94A3B8 !important;
+}
+
+@media (max-width: 991.98px) {
+  html body .journey-split-editorial {
+    grid-template-columns: 1fr !important;
+  }
+  html body .journey-split-col,
+  html body .journey-split-col--right {
+    padding: 28px 24px !important;
+  }
+}
+
+/* 15. Polish for Our Journey & Team Cards */
+html body .journey-team-section .audience-tier-card--light {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 52%) !important;
+  padding: 30px 28px 26px !important;
+}
+
+html body .journey-team-section .audience-tier-title {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+}
+
+html body .journey-team-section .audience-tier-desc {
+  padding-bottom: 6px !important;
+}
+
+html body .journey-team-section .approach-split-points li strong {
+  color: var(--intuvius-ink) !important;
 }

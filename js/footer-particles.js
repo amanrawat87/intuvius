@@ -32,21 +32,21 @@
     var mouse = {
       x: -9999,
       y: -9999,
-      radius: 110,
+      radius: 95,
       isHovered: false
     };
 
     function Particle(originX, originY, radius) {
       this.originX = originX;
       this.originY = originY;
-      this.x = originX + (Math.random() - 0.5) * 4;
-      this.y = originY + (Math.random() - 0.5) * 4;
+      this.x = originX + (Math.random() - 0.5) * 2;
+      this.y = originY + (Math.random() - 0.5) * 2;
       this.vx = 0;
       this.vy = 0;
       this.radius = radius;
       this.baseRadius = radius;
-      this.spring = 0.14 + Math.random() * 0.04;
-      this.friction = 0.85;
+      this.spring = 0.022 + Math.random() * 0.010;
+      this.friction = 0.91;
       this.activeGlow = 0;
     }
 
@@ -60,24 +60,24 @@
           var force = (mouse.radius - dist) / mouse.radius;
           var angle = Math.atan2(dy, dx);
 
-          // Fast, punchy instantaneous radial repulsion
-          var repelStrength = force * 38;
+          // Gentle, unhurried radial dispersion
+          var repelStrength = force * 12;
           var repelX = Math.cos(angle) * repelStrength;
           var repelY = Math.sin(angle) * repelStrength;
 
-          // Energetic vortex / orbital swirl
+          // Subtle drift tangent for smooth flow
           var swirlAngle = angle + Math.PI / 2;
-          var swirlStrength = force * 22;
+          var swirlStrength = force * 6;
           var swirlX = Math.cos(swirlAngle) * swirlStrength;
           var swirlY = Math.sin(swirlAngle) * swirlStrength;
 
           this.vx += repelX + swirlX;
           this.vy += repelY + swirlY;
-          this.activeGlow = Math.min(1, this.activeGlow + 0.45);
+          this.activeGlow = Math.min(1, this.activeGlow + 0.16);
         }
       }
 
-      // Snappy spring physics back to grid origin
+      // Smooth, noticeably slower realignment back to grid origin
       this.vx += (this.originX - this.x) * this.spring;
       this.vy += (this.originY - this.y) * this.spring;
       this.vx *= this.friction;
@@ -85,7 +85,7 @@
       this.x += this.vx;
       this.y += this.vy;
 
-      this.activeGlow = Math.max(0, this.activeGlow - 0.035);
+      this.activeGlow = Math.max(0, this.activeGlow - 0.015);
     };
 
     function buildParticles() {
@@ -110,7 +110,7 @@
       // Font size responsive to container width (prominent, bold scale for footer center column)
       var fontSize = Math.min(Math.floor(width / 6.4), Math.floor(height * 0.76), 130);
       offCtx.fillStyle = '#ffffff';
-      offCtx.font = '900 ' + fontSize + 'px "Inter", "Plus Jakarta Sans", "Poppins", "Arial Black", sans-serif';
+      offCtx.font = '800 ' + fontSize + 'px "Inter", system-ui, -apple-system, sans-serif';
       offCtx.textAlign = 'center';
       offCtx.textBaseline = 'middle';
       if ('letterSpacing' in offCtx) {
@@ -123,7 +123,7 @@
       var imgData = offCtx.getImageData(0, 0, width, height);
       var data = imgData.data;
 
-      // Grid dot spacing and radius matching LED dot matrix style (high density & crisp glow)
+      // Grid dot spacing and radius matching LED dot matrix style
       var dotSpacing = Math.max(3.8, Math.min(4.8, fontSize * 0.038));
       var dotRadius = Math.max(1.25, Math.min(1.5, fontSize * 0.012));
 
@@ -157,8 +157,8 @@
         particles[i].update();
       }
 
-      // 2. High-performance Batched Render - Batch A: Inactive crisp white LED dots
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      // 2. High-performance Batched Render - Batch A: Resting dots
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
       ctx.beginPath();
       for (var j = 0; j < len; j++) {
         var p = particles[j];
@@ -169,15 +169,15 @@
       }
       ctx.fill();
 
-      // 3. Batch B: Active electric glowing particles (vibrant cyan halo + white core)
+      // 3. Batch B: Active dispersed dots (subtle soft violet tint)
       var hasActive = false;
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.40)';
+      ctx.fillStyle = 'rgba(167, 139, 250, 0.35)';
       ctx.beginPath();
       for (var k = 0; k < len; k++) {
         var pa = particles[k];
         if (pa.activeGlow > 0.08) {
           hasActive = true;
-          var glowR = pa.radius * 2.4;
+          var glowR = pa.radius * 2.0;
           ctx.moveTo(pa.x + glowR, pa.y);
           ctx.arc(pa.x, pa.y, glowR, 0, Math.PI * 2);
         }
@@ -185,13 +185,13 @@
       if (hasActive) {
         ctx.fill();
 
-        // Batch C: Active inner electric cyan core
-        ctx.fillStyle = 'rgba(125, 211, 252, 0.95)';
+        // Batch C: Active inner dot core
+        ctx.fillStyle = 'rgba(221, 214, 254, 0.92)';
         ctx.beginPath();
         for (var m = 0; m < len; m++) {
           var pac = particles[m];
           if (pac.activeGlow > 0.08) {
-            var coreR = pac.radius * 1.35;
+            var coreR = pac.radius * 1.25;
             ctx.moveTo(pac.x + coreR, pac.y);
             ctx.arc(pac.x, pac.y, coreR, 0, Math.PI * 2);
           }

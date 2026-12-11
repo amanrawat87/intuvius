@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <defs>
+    <linearGradient id="cubeTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#DDD6FE" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="cubeLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cubeRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="cubeShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreOrb" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#3B0764"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle grounded shadow -->
+  <ellipse cx="160" cy="274" rx="102" ry="22" fill="url(#cubeShadow)"/>
+
+  <!-- Inner Core Sphere visible through translucent isometric cube -->
+  <circle cx="160" cy="162" r="36" fill="url(#coreOrb)"/>
+
+  <!-- Back structural wireframe lines -->
+  <path d="M160 50 V162 L72 212 M160 162 L248 212" stroke="#A78BFA" stroke-width="1.2" opacity="0.55"/>
+
+  <!-- Outer Isometric Cube Three Faces -->
+  <!-- Top face -->
+  <polygon points="160,50 248,100 160,150 72,100" fill="url(#cubeTopGrad)" stroke="#C4B5FD" stroke-width="1.5"/>
+  <!-- Left face -->
+  <polygon points="72,100 160,150 160,254 72,204" fill="url(#cubeLeftGrad)" stroke="#A78BFA" stroke-width="1.5"/>
+  <!-- Right face -->
+  <polygon points="248,100 248,204 160,254 160,150" fill="url(#cubeRightGrad)" stroke="#7C3AED" stroke-width="1.5"/>
+
+  <!-- Translucent stepped inner prism bevel facets (Architectural glass cube look) -->
+  <polygon points="160,74 222,109 160,144 98,109" fill="#FFFFFF" opacity="0.55"/>
+  <polygon points="94,116 144,145 144,230 94,201" fill="#F5F3FF" opacity="0.35" stroke="#DDD6FE" stroke-width="1"/>
+  <polygon points="176,145 226,116 226,201 176,230" fill="#DDD6FE" opacity="0.22" stroke="#C4B5FD" stroke-width="1"/>
+
+  <!-- Edge crisp light rim highlights -->
+  <polyline points="72,100 160,150 248,100" stroke="#FFFFFF" stroke-width="2" opacity="0.9"/>
+  <line x1="160" y1="150" x2="160" y2="254" stroke="#EDE9FE" stroke-width="2" opacity="0.85"/>
+</svg>

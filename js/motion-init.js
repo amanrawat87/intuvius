@@ -195,20 +195,7 @@
       });
     }
 
-    // 1. Top Scroll Progress Bar (Motion.scroll)
-    function setupScrollProgress() {
-      if (document.querySelector('.intuvius-scroll-progress')) return;
-      var bar = document.createElement('div');
-      bar.className = 'intuvius-scroll-progress';
-      bar.setAttribute('aria-hidden', 'true');
-      bar.style.cssText =
-        'position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;pointer-events:none;' +
-        'transform-origin:0% 50%;transform:scaleX(0);' +
-        'background:linear-gradient(90deg,#6332D1 0%,#C084FC 55%,#FD904A 100%);' +
-        'box-shadow:0 0 10px rgba(192,132,252,0.55);';
-      document.body.appendChild(bar);
-      scroll(animate(bar, { scaleX: [0, 1] }, { ease: 'linear' }));
-    }
+    // Scroll progress bar intentionally omitted (clean restrained design)
 
     // 2. Hero Entrance & Slide Transition Animation
     function animateHeroSlide(slideEl, delayBase) {
@@ -804,15 +791,15 @@
     }
 
     function setupPageTitleMotion() {
-      var pageTitle = document.querySelector('.page-title');
+      var pageTitle = document.querySelector('.page-title, .page-title-modern');
       if (!pageTitle) return;
-      var els = toArray(pageTitle.querySelectorAll('.title, .page-breadcrumb, .lead'));
+      var els = toArray(pageTitle.querySelectorAll('.title, .page-modern-title, .page-breadcrumb, .page-modern-breadcrumb, .lead'));
       if (!els.length) return;
-      setInitial(els, { opacity: '0', transform: 'translateY(18px)' });
+      setInitial(els, { opacity: '0', transform: 'translateY(12px)' });
       animate(
         els,
-        { opacity: [0, 1], y: [18, 0] },
-        { duration: 0.65, delay: stagger(0.08, { startDelay: 0.06 }), ease: EASE_OUT }
+        { opacity: [0, 1], y: [12, 0] },
+        { duration: 0.45, delay: stagger(0.05, { startDelay: 0.03 }), ease: EASE_OUT }
       );
       els.forEach(function (el) { el.dataset.motionDone = '1'; });
     }
@@ -835,44 +822,7 @@
       }
     }
 
-    // Dynamic numeric counter roll-up for metric benchmark cards with celebratory pulse
-    function animateCounters(container) {
-      if (!container) return;
-      var statEls = toArray(container.querySelectorAll('.hyper-stat-number'));
-      statEls.forEach(function (el) {
-        if (el.dataset.counterDone === '1') return;
-        el.dataset.counterDone = '1';
-        var text = el.textContent.trim();
-        var match = text.match(/^([\d.]+)(.*)$/);
-        if (!match) return;
-        var targetNum = parseFloat(match[1]);
-        var suffix = match[2] || '';
-        var hasDecimal = match[1].indexOf('.') !== -1;
-        var decimals = hasDecimal ? (match[1].split('.')[1].length || 1) : 0;
-
-        var duration = 1200;
-        var startTs = null;
-
-        function tick(now) {
-          if (!startTs) startTs = now;
-          var progress = Math.min(1, (now - startTs) / duration);
-          // High-precision easeOutExpo
-          var eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-          var current = targetNum * eased;
-          el.textContent = current.toFixed(decimals) + suffix;
-          if (progress < 1) {
-            requestAnimationFrame(tick);
-          } else {
-            el.textContent = text;
-            // Celebratory spring scale pulse on reaching target value
-            animate(el, { scale: [1, 1.15, 1] }, { duration: 0.42, ease: EASE_OUT });
-          }
-        }
-        requestAnimationFrame(tick);
-      });
-    }
-
-    // 4. Robust Helper for In-View Staggered 3D Perspective Reveals
+    // 4. Clean Subtle Staggered Reveals (No excessive 3D perspective flips or bounce)
     function observeStagger(containerSelector, itemSelector, options) {
       var opts = options || {};
       var containers = toArray(containerSelector);
@@ -887,17 +837,13 @@
         container.dataset.motionObserved = '1';
         deactivateAos(container);
 
-        var startY = typeof opts.y === 'number' ? opts.y : 32;
+        var startY = typeof opts.y === 'number' ? opts.y : 14;
         var startX = typeof opts.x === 'number' ? opts.x : 0;
-        var startScale = typeof opts.scale === 'number' ? opts.scale : 1;
-        var startRotateX = typeof opts.rotateX === 'number' ? opts.rotateX : 0;
 
         items.forEach(function (el) {
           deactivateAos(el);
           el.style.opacity = '0';
-          el.style.transform = 'translate(' + startX + 'px, ' + startY + 'px)' +
-            (startScale !== 1 ? ' scale(' + startScale + ')' : '') +
-            (startRotateX !== 0 ? ' perspective(900px) rotateX(' + startRotateX + 'deg)' : '');
+          el.style.transform = 'translate(' + startX + 'px, ' + startY + 'px)';
         });
 
         var stop = inView(
@@ -907,15 +853,13 @@
             var keyframes = { opacity: [0, 1] };
             if (startY !== 0) keyframes.y = [startY, 0];
             if (startX !== 0) keyframes.x = [startX, 0];
-            if (startScale !== 1) keyframes.scale = [startScale, 1];
-            if (startRotateX !== 0) keyframes.rotateX = [startRotateX, 0];
 
             var controls = animate(
               items,
               keyframes,
               {
-                duration: opts.duration || 0.68,
-                delay: stagger(opts.staggerDelay || 0.09),
+                duration: opts.duration || 0.45,
+                delay: stagger(opts.staggerDelay || 0.055),
                 ease: EASE_OUT
               }
             );
@@ -929,7 +873,6 @@
             }
 
             Promise.resolve(controls && controls.finished).then(function () {
-              // Clear inline transform and opacity so native CSS hover transitions work cleanly
               items.forEach(function (el) {
                 el.style.transform = '';
                 el.style.opacity = '';
@@ -937,174 +880,55 @@
             });
             stop();
           },
-          { amount: opts.amount || 0.16 }
+          { amount: opts.amount || 0.12 }
         );
       });
     }
 
-    // 5. Scroll Reveal Orchestration across ALL Sections on Index & Inner Pages
+    // 5. Measured Scroll Reveal Orchestration across Index & Inner Pages
     function setupScrollReveals() {
-      // 2. About Us Section (#about) & Clubbed Mission/Vision/Values
-      // Left Image & Badge
-      observeStagger('.about-image-wrapper', '.image-inner, .experience-badge', { y: 36, scale: 0.94, staggerDelay: 0.14, duration: 0.78 });
-      // Inner pages fallback (where .about-reveal-wrap is not used)
-      observeStagger('.about-section .col-xl-6:not(.about-reveal-wrap) .text, .about-section .col-lg-10 .text', 'p', { y: 18, staggerDelay: 0.08 });
-      // Clubbed Mission & Vision + Core Values (about.html)
-      observeStagger('#mission-vision-values .row', '.compact-mv-card', { y: 26, scale: 0.96, staggerDelay: 0.1, duration: 0.65 });
-      observeStagger('#mission-vision-values .row', '.compact-value-card', { y: 24, scale: 0.95, staggerDelay: 0.08, duration: 0.6 });
+      // About Section (#about) & Mission/Vision/Values
+      observeStagger('.about-image-wrapper', '.image-inner', { y: 16, duration: 0.5 });
+      observeStagger('.about-section .col-xl-6 .text, .about-section .col-lg-10 .text', 'p', { y: 14, staggerDelay: 0.06 });
+      observeStagger('#mission-vision-values .row', '.compact-mv-card', { y: 16, staggerDelay: 0.07 });
+      observeStagger('#mission-vision-values .row', '.compact-value-card', { y: 14, staggerDelay: 0.06 });
 
-      // 3. Section Headers (Universal across all sections)
+      // Section Headers
       toArray('.sec-title').forEach(function (secTitle) {
-        if (secTitle.closest('.about-reveal-wrap') || secTitle.dataset.motionObserved === '1') return;
-        observeStagger([secTitle], '.metrics-pill-badge, .sub-title, .title, .text, .sec-title-desc', { y: 24, staggerDelay: 0.075, duration: 0.65 });
+        if (secTitle.dataset.motionObserved === '1') return;
+        observeStagger([secTitle], '.title, .text, .sec-title-desc', { y: 14, staggerDelay: 0.05, duration: 0.45 });
       });
-      observeStagger('.metrics-header', '.metrics-pill-badge, .metrics-title, .metrics-sub-desc', { y: 22, staggerDelay: 0.08 });
-      observeStagger('.modular-section-header-wrap', '.metrics-pill-badge, .title, .text, .modular-carousel-controls', { y: 24, staggerDelay: 0.075, duration: 0.65 });
+      observeStagger('.modular-section-header-wrap', '.title, .text, .modular-carousel-controls', { y: 14, staggerDelay: 0.05 });
 
-      // 4. Our Approach & Pillar Sections (#our-approach / .why-us-section)
-      // 3 Pillar Cards with 3D perspective cascade, watermark scale, and checkmark list reveals
-      observeStagger('#our-approach .row, .why-us-section .row', '.hyper-ref-card', {
-        y: 50,
-        scale: 0.92,
-        rotateX: 8,
-        staggerDelay: 0.12,
-        duration: 0.78,
-        onEnter: function (rowEl) {
-          // Watermark scale-in
-          var watermarks = toArray(rowEl.querySelectorAll('.hyper-card-watermark'));
-          if (watermarks.length) {
-            animate(watermarks, { scale: [0.6, 1], opacity: [0, 1] }, { duration: 0.75, delay: stagger(0.12), ease: EASE_OUT });
-          }
-          // Icon box subtle rotation pop
-          var iconBoxes = toArray(rowEl.querySelectorAll('.hyper-card-icon-box'));
-          if (iconBoxes.length) {
-            animate(iconBoxes, { scale: [0.75, 1], rotate: [-14, 0], opacity: [0, 1] }, { duration: 0.65, delay: stagger(0.1), ease: EASE_OUT });
-          }
-          // Bullet point cascade from left
-          var points = toArray(rowEl.querySelectorAll('.hyper-card-point-item'));
-          if (points.length) {
-            animate(points, { x: [-16, 0], opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.045, { startDelay: 0.22 }), ease: EASE_OUT });
-          }
-        }
-      });
-      observeStagger('.why-us-section .row, .about-section .row, .journey-team-section .row', '.pillar-card-minimal', { y: 28, scale: 0.97, staggerDelay: 0.09 });
+      // Our Approach Cards (#our-approach / .why-us-section)
+      observeStagger('#our-approach .row, .why-us-section .row', '.approach-split-card, .hyper-ref-card, .approach-clean-card', { y: 18, staggerDelay: 0.08, duration: 0.48 });
+      observeStagger('.why-us-section .row, .about-section .row, .journey-team-section .row', '.pillar-card-minimal', { y: 16, staggerDelay: 0.07 });
 
-      // 5. Featured Product: TrialOps360 Command Canvas (#flagship-product)
-      observeStagger('.trialops-canvas-section .col-xl-6:first-child', '.metrics-pill-badge, .flagship-heading, .flagship-tagline, .flagship-description', { y: 24, staggerDelay: 0.07, duration: 0.65 });
-      observeStagger('.trialops-canvas-section .flagship-caps-grid', '.flagship-cap-item', { y: 26, scale: 0.9, staggerDelay: 0.08, duration: 0.62 });
-      observeStagger('.trialops-canvas-section .flagship-metrics-band', '.flagship-metric-pod', { y: 22, scale: 0.85, staggerDelay: 0.09, duration: 0.62 });
-      observeStagger('.trialops-canvas-section .trialops-btn-group', 'a', { y: 18, staggerDelay: 0.08, duration: 0.58 });
-      observeStagger('.trialops-canvas-section .trialops-canvas-visual-box', '.trialops-img-frame', { x: 32, y: 24, scale: 0.92, duration: 0.85 });
+      // Featured Product: TrialOps360 (#flagship-product)
+      observeStagger('.trialops-canvas-section .col-xl-6:first-child', '.flagship-heading, .flagship-tagline, .flagship-description', { y: 14, staggerDelay: 0.05 });
+      observeStagger('.trialops-canvas-section .flagship-caps-grid', '.flagship-cap-item', { y: 14, staggerDelay: 0.06 });
+      observeStagger('.trialops-canvas-section .trialops-btn-group', 'a', { y: 12, staggerDelay: 0.06 });
+      observeStagger('.trialops-canvas-section .trialops-canvas-visual-box', '.trialops-img-frame', { y: 16, duration: 0.5 });
 
-      // 6. Who It Is For Section (#who-it-is-for)
-      // 4 Audience Small Cards with 3D tilt perspective entrance
-      observeStagger('#who-it-is-for .row', '.audience-small-card', {
-        y: 44,
-        scale: 0.92,
-        rotateX: 8,
-        staggerDelay: 0.09,
-        duration: 0.7,
-        onEnter: function (rowEl) {
-          var icons = toArray(rowEl.querySelectorAll('.audience-card-icon'));
-          if (icons.length) {
-            animate(icons, { scale: [0.8, 1], rotate: [-12, 0] }, { duration: 0.55, delay: stagger(0.08), ease: EASE_OUT });
-          }
-        }
-      });
-      observeStagger('#who-it-is-for .row', '.audience-card-v2', { y: 26, scale: 0.97, staggerDelay: 0.09 });
+      // Who It Is Made For Two-Level Section (#who-it-is-for)
+      observeStagger('#who-it-is-for .row', '.audience-tier-card, .audience-small-card, .audience-card-v2', { y: 16, staggerDelay: 0.07 });
 
-      // 7. TrialOps360 Outputs & FAQs (trialops360.html)
-      observeStagger('.modular-products-section .row', '.modular-card-visual', { y: 24, staggerDelay: 0.08 });
-      observeStagger('.modern-faq-section .accordion, .modern-faq-section .row', '.modern-faq-card', { y: 20, staggerDelay: 0.07 });
+      // TrialOps360 Challenges, Outputs & FAQs
+      observeStagger('.trialops-challenges-grid', '.challenge-clean-card', { y: 14, staggerDelay: 0.06 });
+      observeStagger('.modular-products-section .row', '.modular-card-visual', { y: 16, staggerDelay: 0.06 });
+      observeStagger('.modern-faq-section .accordion, .modern-faq-section .row', '.modern-faq-card', { y: 14, staggerDelay: 0.05 });
 
-      // 9. Contact Page Cards & Form
-      observeStagger('.contact-details__info', 'li', { x: -20, y: 12, staggerDelay: 0.09 });
-      observeStagger('.contact-details #contact_form', ':scope > .row, :scope > .mb-3, :scope > .mb-4', { y: 16, staggerDelay: 0.06 });
+      // Contact Page Cards & Form
+      observeStagger('.contact-details__info', 'li', { y: 12, staggerDelay: 0.06 });
+      observeStagger('.contact-details #contact_form', ':scope > .row, :scope > .mb-3, :scope > .mb-4', { y: 12, staggerDelay: 0.05 });
 
-      // 10. Closing Call to Action Section (#cta)
-      observeStagger('.cta-section-layout1 .outer-box', '', { y: 36, scale: 0.95, duration: 0.78 });
-      observeStagger('.cta-section-layout1 .outer-box', '.sec-title, .cta-action-wrap a', { y: 24, staggerDelay: 0.09, duration: 0.65 });
+      // Closing Call to Action Section (#cta)
+      observeStagger('.cta-section-layout1 .outer-box', '', { y: 16, duration: 0.48 });
+      observeStagger('.cta-section-layout1 .outer-box', '.sec-title, .cta-action-wrap a', { y: 14, staggerDelay: 0.06 });
     }
 
-    // 6. Interactive 3D Card Tilt on Mouse Movement
-    function setup3DCardTilt() {
-      if (window.innerWidth < 992) return; // Desktop only
-      var cards = toArray('.hyper-ref-card, .audience-small-card, .modular-card-visual');
-      cards.forEach(function (card) {
-        if (card.dataset.tiltInit === '1') return;
-        card.dataset.tiltInit = '1';
-
-        var rafId = null;
-        var targetRotateX = 0;
-        var targetRotateY = 0;
-        var currentRotateX = 0;
-        var currentRotateY = 0;
-        var isHovered = false;
-
-        function renderTilt() {
-          currentRotateX += (targetRotateX - currentRotateX) * 0.12;
-          currentRotateY += (targetRotateY - currentRotateY) * 0.12;
-
-          if (!isHovered && Math.abs(currentRotateX) < 0.05 && Math.abs(currentRotateY) < 0.05) {
-            card.style.transform = '';
-            rafId = null;
-            return;
-          }
-
-          card.style.transform = 'perspective(900px) rotateX(' + currentRotateX.toFixed(2) + 'deg) rotateY(' + currentRotateY.toFixed(2) + 'deg) translateY(-8px)';
-          rafId = requestAnimationFrame(renderTilt);
-        }
-
-        card.addEventListener('mousemove', function (e) {
-          var rect = card.getBoundingClientRect();
-          var x = e.clientX - rect.left;
-          var y = e.clientY - rect.top;
-
-          // Dynamic radial spotlight follow
-          card.style.setProperty('--mouse-x', (x / rect.width * 100).toFixed(1) + '%');
-          card.style.setProperty('--mouse-y', (y / rect.height * 100).toFixed(1) + '%');
-
-          var centerX = rect.width / 2;
-          var centerY = rect.height / 2;
-          targetRotateX = ((y - centerY) / centerY) * -6.5;
-          targetRotateY = ((x - centerX) / centerX) * 6.5;
-          isHovered = true;
-
-          if (!rafId) {
-            rafId = requestAnimationFrame(renderTilt);
-          }
-        }, { passive: true });
-
-        card.addEventListener('mouseleave', function () {
-          isHovered = false;
-          targetRotateX = 0;
-          targetRotateY = 0;
-          if (!rafId) {
-            rafId = requestAnimationFrame(renderTilt);
-          }
-        }, { passive: true });
-      });
-    }
-
-    // 7. Subtle Scroll-Linked Parallax (Motion.scroll)
-    function setupParallax() {
-      if (window.innerWidth < 992) return;
-      var parallaxTargets = ['.about-image-wrapper .image-inner', '.trialops-canvas-visual-box .trialops-img-frame'];
-      parallaxTargets.forEach(function (sel) {
-        var el = document.querySelector(sel);
-        if (!el) return;
-        scroll(
-          animate(el, { y: [-12, 12] }, { ease: 'linear' }),
-          { target: el, offset: ['start end', 'end start'] }
-        );
-      });
-    }
-
-    // 8. Interactive Hover & Spring Press Micro-Animations
+    // 6. Subtle Interactive Press Feedback Only
     function setupMicroInteractions() {
-      setup3DCardTilt();
-
-      // Spring press feel on primary CTA buttons
       var buttonSelectors = [
         '.btn-style-one',
         '.btn-style-two',
@@ -1117,13 +941,12 @@
         '.cta-glass-btn',
         '.modular-action-btn',
         '.modular-nav-btn',
-        '.scs-scroll-cue',
         '.back-to-top-btn'
       ];
       buttonSelectors.forEach(function (sel) {
         if (!document.querySelector(sel)) return;
         press(sel, function (el) {
-          animate(el, { scale: 0.95 }, SPRING_SNAPPY);
+          animate(el, { scale: 0.98 }, SPRING_SNAPPY);
           return function () {
             animate(el, { scale: 1 }, SPRING_SNAPPY).finished.then(function () {
               el.style.transform = '';
@@ -1131,40 +954,16 @@
           };
         });
       });
-
-      // Bouncy spring nudge on card icons when hovering cards
-      var iconParents = [
-        { card: '.hyper-ref-card', icon: '.hyper-card-icon-box' },
-        { card: '#who-it-is-for .audience-small-card', icon: '.audience-card-icon' },
-        { card: '.modular-card-visual', icon: '.modular-card-glass-icon' },
-        { card: '.pillar-card-minimal', icon: '.pillar-card-icon' },
-        { card: '#who-it-is-for .audience-card-v2', icon: '.audience-icon-box-v2' },
-        { card: '.flagship-cap-item', icon: 'i' },
-        { card: '.contact-details__info li', icon: '.icon' }
-      ];
-      iconParents.forEach(function (pair) {
-        if (!document.querySelector(pair.card)) return;
-        hover(pair.card, function (cardEl) {
-          var iconEl = cardEl.querySelector(pair.icon);
-          if (!iconEl) return;
-          animate(iconEl, { scale: 1.14, rotate: -5 }, SPRING_SNAPPY);
-          return function () {
-            animate(iconEl, { scale: 1, rotate: 0 }, SPRING_SNAPPY).finished.then(function () {
-              iconEl.style.transform = '';
-            });
-          };
-        });
-      });
     }
 
-    // 8. Footer Reveal (runs once footer partial is injected)
+    // 7. Footer Reveal (runs once footer partial is injected)
     function setupFooterReveal() {
       var footerRoot = document.getElementById('site-footer');
       if (!footerRoot) return;
       var tryFooter = function () {
         var cols = toArray(footerRoot.querySelectorAll('.footer-widget, .links-widget, .contact-widget, .about-widget'));
         if (!cols.length) return false;
-        observeStagger('#site-footer footer', '.footer-widget, .about-widget, .links-widget, .contact-widget', { y: 20, staggerDelay: 0.08 });
+        observeStagger('#site-footer footer', '.footer-widget, .about-widget, .links-widget, .contact-widget', { y: 14, staggerDelay: 0.06 });
         return true;
       };
       if (!tryFooter()) {
@@ -1176,13 +975,9 @@
       }
     }
 
-    setupScrollProgress();
     setupHeroMotion();
-    setupPortalCurtainReveal();
-    setupTlpHeroMotion();
     setupPageTitleMotion();
     setupScrollReveals();
-    setupParallax();
     setupMicroInteractions();
     setupFooterReveal();
   }

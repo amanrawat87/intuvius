@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" fill="none">
+  <defs>
+    <radialGradient id="darkSphereBody" cx="62%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#312E4A"/>
+      <stop offset="48%" stop-color="#141122"/>
+      <stop offset="86%" stop-color="#07060C"/>
+      <stop offset="100%" stop-color="#030206"/>
+    </radialGradient>
+    <radialGradient id="sphereLeftRim" cx="12%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#7C3AED" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sphereUnderGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0B0914" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sphereClip">
+      <circle cx="170" cy="160" r="112"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle dark aura beneath sphere -->
+  <ellipse cx="164" cy="272" rx="108" ry="20" fill="url(#sphereUnderGlow)"/>
+
+  <!-- Main Obsidian Sphere -->
+  <circle cx="170" cy="160" r="112" fill="url(#darkSphereBody)"/>
+
+  <!-- Subtle Violet Rim Light + Architectural Meridian Arcs inside Sphere -->
+  <g clip-path="url(#sphereClip)">
+    <circle cx="170" cy="160" r="112" fill="url(#sphereLeftRim)"/>
+    <ellipse cx="132" cy="128" rx="74" ry="52" transform="rotate(-24 132 128)" fill="#A78BFA" opacity="0.09"/>
+    <ellipse cx="170" cy="160" rx="52" ry="112" stroke="#8B5CF6" stroke-width="1.1" opacity="0.22"/>
+    <ellipse cx="170" cy="160" rx="112" ry="42" stroke="#A78BFA" stroke-width="1.1" opacity="0.18"/>
+    <path d="M58 160 C95 72, 225 56, 265 130" stroke="#DDD6FE" stroke-width="1.6" opacity="0.22"/>
+  </g>
+
+  <!-- Crisp Rim Stroke around Left Hemisphere -->
+  <path d="M168 48 A112 112 0 0 0 118 259" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+  <circle cx="170" cy="160" r="112" stroke="#2E2942" stroke-width="1.2"/>
+</svg>

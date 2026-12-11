@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" fill="none">
+  <rect width="720" height="520" rx="16" fill="#FFFFFF"/>
+  <rect x="28" y="28" width="664" height="464" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="64" y="72" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#64748B">FRAGMENTED FILES</text>
+  <text x="412" y="72" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#5B21B6">UNIFIED PLANNING MODEL</text>
+
+  <!-- Left Disconnected Cards -->
+  <rect x="64" y="98" width="212" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="84" y="132" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Budget Sheets</text>
+  <rect x="84" y="148" width="140" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="84" y="162" width="104" height="8" rx="4" fill="#F1F5F9"/>
+
+  <rect x="64" y="212" width="212" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="84" y="246" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Site Tracking Files</text>
+  <rect x="84" y="262" width="152" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="84" y="276" width="112" height="8" rx="4" fill="#F1F5F9"/>
+
+  <rect x="64" y="326" width="212" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="84" y="360" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Schedule Notes</text>
+  <rect x="84" y="376" width="130" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="84" y="390" width="96" height="8" rx="4" fill="#F1F5F9"/>
+
+  <!-- Converging Connector Lines -->
+  <path d="M276 141 H332 L386 255" stroke="#94A3B8" stroke-width="1.5"/>
+  <path d="M276 255 H386" stroke="#5B21B6" stroke-width="2"/>
+  <path d="M276 369 H332 L386 255" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="386" cy="255" r="5" fill="#5B21B6"/>
+
+  <!-- Right Unified System -->
+  <rect x="412" y="98" width="244" height="314" rx="12" fill="#FFFFFF" stroke="#5B21B6" stroke-width="1.8"/>
+  <rect x="412" y="98" width="244" height="44" rx="12" fill="#5B21B6"/>
+  <rect x="412" y="128" width="244" height="14" fill="#5B21B6"/>
+  <text x="534" y="125" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Shared Study Inputs</text>
+
+  <rect x="434" y="164" width="200" height="48" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="450" y="193" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Budget Structure</text>
+
+  <rect x="434" y="224" width="200" height="48" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="450" y="253" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Site List Alignment</text>
+
+  <rect x="434" y="284" width="200" height="48" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="450" y="313" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Milestones and Plan</text>
+
+  <rect x="434" y="348" width="200" height="42" rx="8" fill="#0F172A"/>
+  <text x="534" y="373" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Consistent Review View</text>
+
+  <text x="360" y="458" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#475569">Replacing scattered spreadsheets with one structured planning workflow</text>
+</svg>

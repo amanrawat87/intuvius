@@ -5928,7 +5928,7 @@ Main Header
 .header-style-two .outer-box {
   max-width: 1780px;
   margin: 0 auto;
-  padding: 8px 40px;
+  padding: 0px 40px;
 }
 
 @media (max-width: 1023.98px) {

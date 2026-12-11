@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 460" width="1600" height="460" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="82%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#5B21B6" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#2E1065" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090714" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassBodyA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#6D28D9" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#3B0764" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glassBodyB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.62"/>
+      <stop offset="30%" stop-color="#8B5CF6" stop-opacity="0.44"/>
+      <stop offset="68%" stop-color="#4C1D95" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#1E103C" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="specRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="45%" stop-color="#EDE9FE" stop-opacity="0.88"/>
+      <stop offset="75%" stop-color="#C4B5FD" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="specRim2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="460" fill="#090714"/>
+  <rect width="1600" height="460" fill="url(#bgGlow)"/>
+
+  <!-- Sweeping Lower Translucent Glass Ribbon -->
+  <path d="M590 460 C720 350, 825 255, 965 268 C1105 282, 1210 420, 1345 385 C1450 358, 1525 205, 1600 95 L1600 185 C1510 310, 1415 445, 1290 452 C1150 460, 1045 335, 920 330 C815 326, 735 390, 660 460 Z" fill="url(#glassBodyA)"/>
+  <path d="M590 460 C720 350, 825 255, 965 268 C1105 282, 1210 420, 1345 385 C1450 358, 1525 205, 1600 95" stroke="url(#specRim)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M660 460 C735 390, 815 326, 920 330 C1045 335, 1150 460, 1290 452 C1415 445, 1510 310, 1600 185" stroke="#A78BFA" stroke-opacity="0.48" stroke-width="1.6"/>
+
+  <!-- Inner Specular Fold Highlight on Lower Ribbon -->
+  <path d="M745 460 C820 385, 895 348, 995 365 C1095 382, 1190 448, 1305 422 C1410 398, 1500 265, 1600 140" stroke="url(#specRim2)" stroke-width="3.2" stroke-opacity="0.55" stroke-linecap="round"/>
+
+  <!-- Upper Interlocking Glass Loop (Right) -->
+  <path d="M1135 0 C1185 85, 1275 185, 1395 165 C1505 148, 1555 45, 1600 0 L1600 68 C1540 135, 1460 225, 1345 225 C1215 225, 1140 120, 1085 0 Z" fill="url(#glassBodyB)"/>
+  <path d="M1135 0 C1185 85, 1275 185, 1395 165 C1505 148, 1555 45, 1600 0" stroke="url(#specRim2)" stroke-width="2.5"/>
+  <path d="M1085 0 C1140 120, 1215 225, 1345 225 C1460 225, 1540 135, 1600 68" stroke="#DDD6FE" stroke-opacity="0.58" stroke-width="1.8"/>
+
+  <!-- Secondary Diagonal Glass Loop Crossing -->
+  <path d="M1230 0 C1145 75, 1125 185, 1215 235 C1305 285, 1465 215, 1600 85 L1600 145 C1465 268, 1295 335, 1185 275 C1085 220, 1100 85, 1180 0 Z" fill="url(#glassBodyA)" opacity="0.88"/>
+  <path d="M1230 0 C1145 75, 1125 185, 1215 235 C1305 285, 1465 215, 1600 85" stroke="#EDE9FE" stroke-opacity="0.72" stroke-width="2"/>
+  <path d="M1180 0 C1100 85, 1085 220, 1185 275 C1295 335, 1465 268, 1600 145" stroke="#A855F7" stroke-opacity="0.62" stroke-width="1.5"/>
+
+  <!-- Right-Edge Vertical Glass Twist -->
+  <path d="M1535 0 C1455 120, 1425 270, 1495 395 C1525 445, 1565 460, 1600 460 L1600 375 C1545 340, 1515 225, 1575 95 C1585 65, 1595 30, 1600 0 Z" fill="url(#glassBodyB)" opacity="0.82"/>
+  <path d="M1535 0 C1455 120, 1425 270, 1495 395 C1525 445, 1565 460, 1600 460" stroke="url(#specRim)" stroke-width="2.2"/>
+</svg>
