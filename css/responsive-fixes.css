@@ -6665,7 +6665,6 @@ html body #our-approach .sec-title .title {
 }
 
 html body .approach-split-grid {
-  max-width: 880px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
@@ -6674,8 +6673,8 @@ html body .approach-split-card {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 16px !important;
-  padding: 30px 30px 26px !important;
-  min-height: 486px !important;
+  padding: 24px 26px 22px !important;
+  min-height: 260px !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;
@@ -6751,16 +6750,16 @@ html body .approach-split-card--dark .approach-split-dot {
 html body .approach-split-body {
   position: relative !important;
   z-index: 2 !important;
-  max-width: 100% !important;
+  max-width: 66% !important;
 }
 
 html body .approach-split-title {
-  font-size: clamp(1.65rem, 2.3vw, 2.05rem) !important;
-  line-height: 1.12 !important;
+  font-size: 1.5rem !important;
+  line-height: 1.15 !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
   text-transform: uppercase !important;
-  margin-bottom: 14px !important;
+  margin-bottom: 10px !important;
 }
 
 html body .approach-split-card--light .approach-split-title {
@@ -6844,7 +6843,7 @@ html body .approach-split-footer {
   position: relative !important;
   z-index: 2 !important;
   margin-top: auto !important;
-  padding-top: 164px !important;
+  padding-top: 8px !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -6852,10 +6851,10 @@ html body .approach-split-footer {
 
 html body .approach-split-art {
   position: absolute !important;
-  right: 20px !important;
-  bottom: 16px !important;
-  width: 162px !important;
-  height: 162px !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  width: 144px !important;
+  height: 144px !important;
   pointer-events: none !important;
   z-index: 1 !important;
 }
@@ -7793,4 +7792,305 @@ html body .journey-team-section .audience-tier-desc {
 
 html body .journey-team-section .approach-split-points li strong {
   color: var(--intuvius-ink) !important;
+}
+
+/* Consistent Container Width Across Desktop Breakpoints (1200px+) */
+@media (min-width: 1200px) {
+  html body .container {
+    max-width: 1200px !important;
+  }
+}
+
+/* 16. Our Approach Upper Theme Backdrop (::after with Dotted Pattern) */
+html body #our-approach {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+
+html body #our-approach .container {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body #our-approach::after {
+  content: "" !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 350px !important;
+  background-color: #090714 !important;
+  background-image: radial-gradient(rgba(168, 85, 247, 0.28) 1.25px, transparent 1.25px) !important;
+  background-size: 22px 22px !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+html body #our-approach .sec-title .title {
+  color: #FFFFFF !important;
+}
+
+html body #our-approach .sec-title .text {
+  color: #CBD5E1 !important;
+}
+
+/* 17. Teams Checkerboard Grid (.teams-checker-grid) */
+html body .teams-checker-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+html body .teams-checker-card {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F5F3FF 100%) !important;
+  border: 1px solid rgba(109, 40, 217, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 28px 24px !important;
+  min-height: 226px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body .teams-checker-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(109, 40, 217, 0.36) !important;
+  box-shadow: 0 10px 24px rgba(91, 33, 182, 0.08) !important;
+}
+
+html body .teams-checker-card .audience-card-kicker {
+  color: #6D28D9 !important;
+  margin-bottom: 10px !important;
+}
+
+html body .teams-checker-card .audience-tier-title {
+  color: var(--intuvius-ink) !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+}
+
+html body .teams-checker-card .audience-tier-desc {
+  color: var(--intuvius-body) !important;
+  font-size: 0.91rem !important;
+  line-height: 1.55 !important;
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+}
+
+html body .teams-checker-media {
+  background: radial-gradient(circle at 50% 55%, rgba(124, 58, 237, 0.07) 0%, #FFFFFF 70%) !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 16px !important;
+  min-height: 226px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+
+html body .teams-checker-media img {
+  width: 155px !important;
+  height: 155px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+@media (max-width: 991.98px) {
+  html body .teams-checker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html body .teams-checker-grid {
+    grid-template-columns: 1fr !important;
+  }
+  html body .teams-checker-media {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   PYLON-STYLE TEAMS SHOWCASE (1 Tall Feature + 4x2 Checkerboard)
+   ========================================================================== */
+html body .pylon-teams-showcase {
+  display: grid !important;
+  grid-template-columns: 270px minmax(0, 1fr) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+
+html body .pylon-showcase-feature {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background: #0d0d16 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  min-height: 460px !important;
+  display: flex !important;
+}
+
+html body .pylon-showcase-feature img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+html body .pylon-showcase-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+html body .pylon-text-card {
+  background: #f3f4f8 !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  border-radius: 14px !important;
+  padding: 24px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 225px !important;
+}
+
+html body .pylon-kicker {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  color: #6d28d9 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 10px !important;
+  display: block !important;
+}
+
+html body .pylon-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  margin: 0 0 auto 0 !important;
+}
+
+html body .pylon-desc {
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: #64748b !important;
+  margin: 16px 0 0 0 !important;
+}
+
+html body .pylon-media-card {
+  background: #ffffff !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 225px !important;
+  padding: 16px !important;
+}
+
+html body .pylon-media-card img {
+  width: 150px !important;
+  height: 150px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+@media (max-width: 1199.98px) {
+  html body .pylon-teams-showcase {
+    grid-template-columns: 1fr !important;
+  }
+  html body .pylon-showcase-feature {
+    min-height: 240px !important;
+    max-height: 280px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html body .pylon-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html body .pylon-showcase-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ==========================================================================
+   SMOOTH SCROLL-REVEAL ANIMATIONS FOR ALL SECTIONS
+   ========================================================================== */
+.sec-anim-ready {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.sec-anim-ready[data-anim="left"] {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.sec-anim-ready[data-anim="right"] {
+  transform: translate3d(36px, 0, 0);
+}
+
+.sec-anim-ready[data-anim="top"] {
+  transform: translate3d(0, -28px, 0);
+}
+
+.sec-anim-ready.sec-anim-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.sec-anim-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.sec-anim-item[data-anim="left"] {
+  transform: translate3d(-30px, 0, 0);
+}
+
+.sec-anim-item[data-anim="right"] {
+  transform: translate3d(30px, 0, 0);
+}
+
+.sec-anim-item[data-anim="top"] {
+  transform: translate3d(0, -24px, 0);
+}
+
+.sec-anim-item.sec-anim-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-anim-ready,
+  .sec-anim-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Introducing TrialOps360 section background */
+html body #flagship-product.trialops-canvas-section {
+  background: #e9e9e9 !important;
+  background-color: #e9e9e9 !important;
 }

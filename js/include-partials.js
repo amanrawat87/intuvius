@@ -245,7 +245,7 @@
           
           <!-- Left Column: Vector Visual Showcase -->
           <div class="col-md-5 d-none d-md-block demo-modal-media-col position-relative overflow-hidden p-0">
-            <img src="images/vectors/demo-preview.svg" alt="Clinical Trial Planning Diagram" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center;">
+            <img src="images/vectors/who-teams-feature.png" alt="TrialOps360 3D architecture" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center;">
             <div class="demo-modal-img-overlay"></div>
             <div class="demo-modal-caption-wrap p-4 d-flex flex-column justify-content-between h-100 position-absolute" style="z-index: 3; inset: 0;">
               <div>
@@ -643,6 +643,68 @@
     document.addEventListener('DOMContentLoaded', initPartials);
   } else {
     initPartials();
+  }
+
+  // Smooth scroll-reveal animations across all sections
+  function initSectionAnimations() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    var sections = document.querySelectorAll('main section, .main-content section, section');
+    if (!sections.length) return;
+
+    var itemSelector = [
+      '.approach-card',
+      '.mv-bento-card',
+      '.pylon-showcase-feature',
+      '.pylon-text-card',
+      '.pylon-media-card',
+      '.faq-item',
+      '.t360-card',
+      '.bento-card',
+      '.journey-card',
+      '.contact-card',
+      '.cta-banner-card'
+    ].join(', ');
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('sec-anim-in');
+        var items = el.querySelectorAll('.sec-anim-item');
+        items.forEach(function (item, idx) {
+          item.style.transitionDelay = Math.min(idx * 130, 650) + 'ms';
+          item.classList.add('sec-anim-in');
+        });
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    var secDirs = ['bottom', 'left', 'right', 'top'];
+    var cardDirs = ['left', 'bottom', 'right', 'top'];
+
+    sections.forEach(function (sec, index) {
+      // Keep first/hero/breadcrumb section immediately visible on load
+      var rect = sec.getBoundingClientRect();
+      if (index === 0 || rect.top < window.innerHeight * 0.85 || sec.classList.contains('hero-section') || sec.classList.contains('page-title-section')) {
+        return;
+      }
+      sec.setAttribute('data-anim', secDirs[index % secDirs.length]);
+      sec.classList.add('sec-anim-ready');
+      var cards = sec.querySelectorAll(itemSelector);
+      cards.forEach(function (card, cardIdx) {
+        card.setAttribute('data-anim', cardDirs[cardIdx % cardDirs.length]);
+        card.classList.add('sec-anim-item');
+      });
+      observer.observe(sec);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSectionAnimations);
+  } else {
+    initSectionAnimations();
   }
 
   window.IntuivusPartials = {
