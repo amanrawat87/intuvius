@@ -8137,9 +8137,12 @@ html body .audience-tier-card,
 html body .mv-bento-card:not(.mv-bento--violet):not(.mv-bento--dark),
 html body .t360-card,
 html body .bento-card,
-html body .journey-card {
+html body .journey-card,
+html body .why-us-card,
+html body .why-us-section [class*="card"] {
   background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%) !important;
   border: 1px solid rgba(109, 40, 217, 0.18) !important;
+  border-top: 4px solid #6d28d9 !important;
   box-shadow: 0 14px 32px rgba(109, 40, 217, 0.1) !important;
   min-height: 0 !important;
 }
@@ -8150,4 +8153,75 @@ html body .mv-bento-art,
 html body .t360-card-art,
 html body .bento-card-art {
   display: none !important;
+}
+
+
+/* ==========================================================================
+   ABOUT US EDITORIAL FRAME (INDEX & ABOUT.HTML) - VIOLET THEME
+   ========================================================================== */
+html body #about .about-image-wrapper,
+html body .about-section .about-image-wrapper {
+  position: relative !important;
+  z-index: 1 !important;
+  padding: 18px 0 18px 18px !important;
+}
+
+html body #about .about-image-wrapper::before,
+html body .about-section .about-image-wrapper::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 62% !important;
+  background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 100%) !important;
+  border-radius: 14px !important;
+  z-index: 0 !important;
+}
+
+html body #about .about-image-wrapper .image-inner,
+html body .about-section .about-image-wrapper .image-inner {
+  position: relative !important;
+  z-index: 2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14) !important;
+}
+
+html body #about .col-xl-6.ps-xl-4,
+html body .about-section .col-xl-6.ps-xl-4 {
+  position: relative !important;
+  padding: 36px 40px 36px 28px !important;
+}
+
+html body #about .col-xl-6.ps-xl-4::after,
+html body .about-section .col-xl-6.ps-xl-4::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 22% !important;
+  border-top: 3px solid #6d28d9 !important;
+  border-right: 3px solid #6d28d9 !important;
+  border-bottom: 3px solid #6d28d9 !important;
+  border-radius: 0 6px 6px 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+html body #about .col-xl-6.ps-xl-4 > *,
+html body .about-section .col-xl-6.ps-xl-4 > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+@media (max-width: 991.98px) {
+  html body #about .col-xl-6.ps-xl-4::after,
+  html body .about-section .col-xl-6.ps-xl-4::after {
+    display: none !important;
+  }
+  html body #about .col-xl-6.ps-xl-4,
+  html body .about-section .col-xl-6.ps-xl-4 {
+    padding: 20px 12px !important;
+  }
 }

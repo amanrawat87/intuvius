@@ -752,6 +752,7 @@
       card.style.setProperty('position', 'relative', 'important');
       card.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%)', 'important');
       card.style.setProperty('border', '1px solid rgba(109, 40, 217, 0.18)', 'important');
+      card.style.setProperty('border-left', '4px solid #6d28d9', 'important');
       card.style.setProperty('box-shadow', '0 14px 32px rgba(109, 40, 217, 0.1)', 'important');
       card.style.setProperty('min-height', '195px', 'important');
       card.style.setProperty('height', 'auto', 'important');
@@ -803,6 +804,7 @@
       card.style.setProperty('position', 'relative', 'important');
       card.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%)', 'important');
       card.style.setProperty('border', '1px solid rgba(109, 40, 217, 0.18)', 'important');
+      card.style.setProperty('border-top', '4px solid #6d28d9', 'important');
       card.style.setProperty('box-shadow', '0 14px 32px rgba(109, 40, 217, 0.1)', 'important');
       var oldBadge = card.querySelector('.pylon-card-corner-icon');
       if (oldBadge) oldBadge.remove();
