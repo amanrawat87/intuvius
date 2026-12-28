@@ -685,10 +685,138 @@
     });
   }
 
+  // Auto-toggle hero slider controls: hide arrows & pagination when <= 1 slide
+  function initHeroSingleSlideCheck() {
+    var heroSwiper = document.querySelector('.hyper-main-swiper');
+    if (!heroSwiper) return;
+    var slides = heroSwiper.querySelectorAll('.swiper-slide');
+    var isSingle = slides.length <= 1;
+    var controls = heroSwiper.querySelectorAll('.hyper-nav-prev, .hyper-nav-next, .hyper-bottom-bar');
+    controls.forEach(function (el) {
+      el.style.display = isSingle ? 'none' : '';
+    });
+    if (isSingle && heroSwiper.swiper) {
+      heroSwiper.swiper.allowTouchMove = false;
+      if (heroSwiper.swiper.autoplay && heroSwiper.swiper.autoplay.running) {
+        heroSwiper.swiper.autoplay.stop();
+      }
+    }
+  }
+
+  // Remove 4 media icon cards, expand 4 team cards to wider 2x2 gradient grid
+  function initTeamsIconBadges() {
+    var grid = document.querySelector('.pylon-showcase-grid');
+    if (!grid) return;
+    // Homepage (#about) & About page (.about-section): "Welcome to Intuivus" + welcome-growth-3d.png
+    var aboutSec = document.querySelector('#about, .about-section, main section:has(.image-inner)');
+    if (aboutSec) {
+      var aboutTitle = aboutSec.querySelector('.sec-title .title, h2.title');
+      if (aboutTitle) {
+        aboutTitle.textContent = 'Welcome to Intuivus';
+      }
+      var aboutImgWrap = aboutSec.querySelector('.image-inner');
+      if (aboutImgWrap) {
+        aboutImgWrap.style.setProperty('background', '#f8f7ff', 'important');
+        aboutImgWrap.style.setProperty('min-height', '0', 'important');
+        aboutImgWrap.innerHTML = '<img src="images/vectors/welcome-growth-3d.png" alt="Clinical Trial Analytics Dashboard" class="w-100" style="display:block;object-fit:contain;width:100%;height:auto;">';
+      }
+    }
+
+    // Apply clean lavender gradient & remove 3D art on cards across all pages (about.html, trialops360.html, etc.)
+    var subpageCards = document.querySelectorAll('.mv-bento-card, .t360-card, .bento-card, .journey-card');
+    subpageCards.forEach(function (card) {
+      var art = card.querySelector('.mv-bento-art, .t360-card-art, .bento-card-art');
+      if (art) art.remove();
+      if (!card.classList.contains('mv-bento--violet') && !card.classList.contains('mv-bento--dark')) {
+        card.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%)', 'important');
+        card.style.setProperty('border', '1px solid rgba(109, 40, 217, 0.18)', 'important');
+        card.style.setProperty('box-shadow', '0 14px 32px rgba(109, 40, 217, 0.1)', 'important');
+      }
+    });
+
+    var lightApproachCard = document.querySelector('.approach-split-card--light');
+    if (lightApproachCard) {
+      lightApproachCard.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%)', 'important');
+      lightApproachCard.style.setProperty('border', '1px solid rgba(109, 40, 217, 0.18)', 'important');
+    }
+
+    // Remove Our Approach icons
+    var approachArts = document.querySelectorAll('.approach-split-art, .approach-card-art');
+    approachArts.forEach(function (art) {
+      art.remove();
+    });
+
+    // Style Organisations & Planning Challenges cards (.audience-tier-card) with lavender gradient & remove icons
+    var orgCards = document.querySelectorAll('.audience-tier-card');
+    orgCards.forEach(function (card) {
+      card.style.setProperty('position', 'relative', 'important');
+      card.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%)', 'important');
+      card.style.setProperty('border', '1px solid rgba(109, 40, 217, 0.18)', 'important');
+      card.style.setProperty('box-shadow', '0 14px 32px rgba(109, 40, 217, 0.1)', 'important');
+      card.style.setProperty('min-height', '195px', 'important');
+      card.style.setProperty('height', 'auto', 'important');
+      card.style.setProperty('padding', '32px 28px', 'important');
+      var desc = card.querySelector('.audience-tier-desc');
+      if (desc) {
+        desc.style.setProperty('margin-bottom', '0', 'important');
+        desc.style.setProperty('padding-bottom', '0', 'important');
+      }
+      var body = card.querySelector('.audience-card-body');
+      if (body) {
+        body.style.setProperty('flex', '0 0 auto', 'important');
+        body.style.setProperty('min-height', '0', 'important');
+        body.style.setProperty('padding-bottom', '0', 'important');
+        body.style.setProperty('margin-bottom', '0', 'important');
+      }
+      var footer = card.querySelector('.audience-card-footer');
+      if (footer) footer.remove();
+      var art = card.querySelector('.audience-card-art');
+      if (art) art.remove();
+    });
+
+    var whoSec = document.getElementById('who-it-is-for');
+    if (whoSec) {
+      var groups = whoSec.querySelectorAll('.audience-tier-group');
+      if (groups.length === 2) {
+        groups[0].parentNode.insertBefore(groups[1], groups[0]);
+      }
+    }
+    var showcase = document.querySelector('.pylon-teams-showcase');
+    if (showcase) {
+      showcase.style.setProperty('grid-template-columns', '1fr', 'important');
+    }
+    var featureBox = document.querySelector('.pylon-showcase-feature');
+    if (featureBox) {
+      featureBox.remove();
+    }
+    var mediaCards = grid.querySelectorAll('.pylon-media-card');
+    mediaCards.forEach(function (card) {
+      card.remove();
+    });
+    if (window.innerWidth > 991) {
+      grid.style.setProperty('grid-template-columns', 'repeat(4, minmax(0, 1fr))', 'important');
+    } else if (window.innerWidth > 575) {
+      grid.style.setProperty('grid-template-columns', 'repeat(2, minmax(0, 1fr))', 'important');
+    }
+    var textCards = grid.querySelectorAll('.pylon-text-card');
+    textCards.forEach(function (card) {
+      card.style.setProperty('position', 'relative', 'important');
+      card.style.setProperty('background', 'linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #e9d5ff 100%)', 'important');
+      card.style.setProperty('border', '1px solid rgba(109, 40, 217, 0.18)', 'important');
+      card.style.setProperty('box-shadow', '0 14px 32px rgba(109, 40, 217, 0.1)', 'important');
+      var oldBadge = card.querySelector('.pylon-card-corner-icon');
+      if (oldBadge) oldBadge.remove();
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSectionAnimations);
+    document.addEventListener('DOMContentLoaded', initHeroSingleSlideCheck);
+    document.addEventListener('DOMContentLoaded', initTeamsIconBadges);
   } else {
     initSectionAnimations();
+    initHeroSingleSlideCheck();
+    initTeamsIconBadges();
   }
 
   window.IntuivusPartials = {
