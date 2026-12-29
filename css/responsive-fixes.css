@@ -7958,8 +7958,8 @@ html body .pylon-text-card {
   padding: 24px 20px !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
-  min-height: 225px !important;
+  justify-content: flex-start !important;
+  min-height: 0 !important;
 }
 
 html body .pylon-kicker {
@@ -7977,14 +7977,14 @@ html body .pylon-title {
   font-weight: 700 !important;
   line-height: 1.25 !important;
   color: #0f172a !important;
-  margin: 0 0 auto 0 !important;
+  margin: 0 0 10px 0 !important;
 }
 
 html body .pylon-desc {
   font-size: 13.5px !important;
   line-height: 1.55 !important;
   color: #64748b !important;
-  margin: 16px 0 0 0 !important;
+  margin: 0 !important;
 }
 
 html body .pylon-media-card {
