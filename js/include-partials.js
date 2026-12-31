@@ -155,12 +155,6 @@
               </a>
             </li>
             <li class="footer-link-item">
-              <a href="other-systems.html">
-                <span class="footer-link-icon" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></span>
-                <span>OTHER SYSTEMS</span>
-              </a>
-            </li>
-            <li class="footer-link-item">
               <a href="about.html">
                 <span class="footer-link-icon" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span>
                 <span>ABOUT US</span>
@@ -229,7 +223,7 @@
           
           <!-- Left Column: Vector Visual Showcase -->
           <div class="col-md-5 d-none d-md-block demo-modal-media-col position-relative overflow-hidden p-0">
-            <img src="images/vectors/who-teams-feature.png" alt="TrialOps360 3D architecture" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center;">
+            <img src="images/vectors/demo-preview.svg" alt="Clinical Trial Planning Diagram" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center;">
             <div class="demo-modal-img-overlay"></div>
             <div class="demo-modal-caption-wrap p-4 d-flex flex-column justify-content-between h-100 position-absolute" style="z-index: 3; inset: 0;">
               <div>
@@ -707,20 +701,7 @@
   function initTeamsIconBadges() {
     var grid = document.querySelector('.pylon-showcase-grid');
     if (!grid) return;
-    // Homepage (#about) & About page (.about-section): "Welcome to Intuivus" + welcome-growth-3d.png
-    var aboutSec = document.querySelector('#about, .about-section, main section:has(.image-inner)');
-    if (aboutSec) {
-      var aboutTitle = aboutSec.querySelector('.sec-title .title, h2.title');
-      if (aboutTitle) {
-        aboutTitle.textContent = 'Welcome to Intuivus';
-      }
-      var aboutImgWrap = aboutSec.querySelector('.image-inner');
-      if (aboutImgWrap) {
-        aboutImgWrap.style.setProperty('background', '#f8f7ff', 'important');
-        aboutImgWrap.style.setProperty('min-height', '0', 'important');
-        aboutImgWrap.innerHTML = '<img src="images/vectors/welcome-growth-3d.png" alt="Clinical Trial Analytics Dashboard" class="w-100" style="display:block;object-fit:contain;width:100%;height:auto;">';
-      }
-    }
+    // About section heading & image are now driven directly by PHP + MySQL on index.php
 
     // Apply clean lavender gradient & remove 3D art on cards across all pages (about.html, trialops360.html, etc.)
     var subpageCards = document.querySelectorAll('.mv-bento-card, .t360-card, .bento-card, .journey-card');

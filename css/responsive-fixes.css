@@ -8225,19 +8225,56 @@ html body .about-section .col-xl-6.ps-xl-4 > * {
 @media (max-width: 991.98px) {
   html body #about .about-image-wrapper,
   html body .about-section .about-image-wrapper {
-    padding: 16px 0 16px 16px !important;
+    padding: 18px 0 18px 18px !important;
   }
   html body #about .col-xl-6.ps-xl-4::after,
   html body .about-section .col-xl-6.ps-xl-4::after {
-    left: 12px !important;
-    right: 12px !important;
-    border-left: 3px solid #6d28d9 !important;
-    border-radius: 12px !important;
-    background-image: none !important;
+    display: block !important;
+    left: 30% !important;
+    right: 16px !important;
+    border-top: 4px solid #6d28d9 !important;
+    border-right: 4px solid #6d28d9 !important;
+    border-bottom: 4px solid #6d28d9 !important;
+    border-left: none !important;
+    background-image: linear-gradient(#6d28d9, #6d28d9), linear-gradient(#6d28d9, #6d28d9) !important;
+    background-size: 4px 16px, 4px 16px !important;
+    background-position: 0 0, 0 100% !important;
+    background-repeat: no-repeat !important;
   }
   html body #about .col-xl-6.ps-xl-4,
   html body .about-section .col-xl-6.ps-xl-4 {
-    padding: 28px 28px !important;
-    margin-top: 12px !important;
+    padding: 28px 34px 28px 22px !important;
+    margin-top: 22px !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
+}
+
+
+/* ==========================================================================
+   COMPACT BREADCRUMB & UNIFORM 60px SECTION PADDING
+   ========================================================================== */
+html body .page-title-modern {
+  min-height: 300px !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 95px 0 32px !important;
+}
+
+html body .page-title-modern p {
+  display: none !important;
+}
+
+html body section:not(.hyper-hero-section):not(.page-title-modern) {
+  padding-top: 60px !important;
+  padding-bottom: 60px !important;
+}
+
+
+/* Hide Other Systems in footer as well */
+html body .footer-link-item:has(a[href="other-systems.html"]) {
+  display: none !important;
 }
